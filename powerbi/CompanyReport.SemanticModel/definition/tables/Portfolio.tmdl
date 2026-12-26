@@ -1,0 +1,133 @@
+table Portfolio
+	lineageTag: 98d11919-8303-5c7c-a567-e76ee68a0209
+
+	/// Equal weight, US dollars
+	measure 'Portfolio return, month' = CALCULATE(CALCULATE(SUM(Portfolio[return_1m]), Portfolio[Currency] = "USD"), 'Month'[Month] = MAX('Month'[Month]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e8ea24b8-a690-5505-9d25-13d134fc5341
+
+	/// 95%, one day, US dollars
+	measure 'Portfolio VaR' = CALCULATE(CALCULATE(SUM(Portfolio[var_95_1d]), Portfolio[Currency] = "USD"), 'Month'[Month] = MAX('Month'[Month]))
+		formatString: 0.00%
+		lineageTag: 754158e2-024e-5ace-acc3-70d31c64df1e
+
+	/// About 12 or 13 expected
+	measure 'VaR breaches' = CALCULATE(CALCULATE(SUM(Portfolio[var_breaches]), Portfolio[Currency] = "USD"), 'Month'[Month] = MAX('Month'[Month])) & " of 250 days"
+		lineageTag: 1b669b02-1b3a-50a2-9735-1ad578cb3e26
+
+	/// Equal weight
+	measure 'Return in 12 months' = IF(HASONEVALUE(Portfolio[Currency]), CALCULATE(SUM(Portfolio[return_12m]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8cdc83df-3ac0-580a-b56d-7c1316edfb1d
+
+	/// Last 252 days
+	measure 'Yearly volatility' = IF(HASONEVALUE(Portfolio[Currency]), CALCULATE(SUM(Portfolio[volatility_1y]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c0873b20-5673-5c03-88f0-e3fe63796e08
+
+	/// Last 12 months
+	measure 'Largest fall' = IF(HASONEVALUE(Portfolio[Currency]), CALCULATE(SUM(Portfolio[max_drawdown_1y]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 97e97194-00bb-5b7a-8c4a-03b035f14793
+
+	/// Of 250 days, 12.5 expected
+	measure Breaches = IF(HASONEVALUE(Portfolio[Currency]), CALCULATE(SUM(Portfolio[var_breaches]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0
+		lineageTag: e8fc2cb7-1273-51ad-bd7e-4a05ba2e125d
+
+	/// Below 0.05: the number of breaches is not acceptable
+	measure 'Kupiec p-value' = IF(HASONEVALUE(Portfolio[Currency]), CALCULATE(SUM(Portfolio[kupiec_p]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.000
+		lineageTag: 43706331-d71a-56db-b077-d623cda16c7d
+
+	column 'Month end'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 9b3976ee-9f41-5e53-815e-dd9ed212d126
+		summarizeBy: none
+		sourceColumn: Month end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Currency
+		dataType: string
+		lineageTag: 0cf18dd7-aa1a-5f41-8dee-2c50cc818389
+		summarizeBy: none
+		sourceColumn: Currency
+
+	column return_1m
+		dataType: double
+		isHidden
+		lineageTag: e4ed214a-5e06-559d-b844-f1364957c318
+		summarizeBy: none
+		sourceColumn: return_1m
+
+	column return_12m
+		dataType: double
+		isHidden
+		lineageTag: 0bd1aedb-b0bc-5249-aea0-d7a3c2da2cc3
+		summarizeBy: none
+		sourceColumn: return_12m
+
+	column volatility_1y
+		dataType: double
+		isHidden
+		lineageTag: ae740eca-44f8-5877-9963-711cc34ae2f0
+		summarizeBy: none
+		sourceColumn: volatility_1y
+
+	column var_95_1d
+		dataType: double
+		isHidden
+		lineageTag: bb229d68-4f03-5d02-a83f-5a1d595bc615
+		summarizeBy: none
+		sourceColumn: var_95_1d
+
+	column shortfall_95_1d
+		dataType: double
+		isHidden
+		lineageTag: b5097859-10df-5d5c-aef2-992905d0c44c
+		summarizeBy: none
+		sourceColumn: shortfall_95_1d
+
+	column max_drawdown_1y
+		dataType: double
+		isHidden
+		lineageTag: ccae0b5f-6cb1-5ea9-a6ce-5a660bd7a4aa
+		summarizeBy: none
+		sourceColumn: max_drawdown_1y
+
+	column var_breaches
+		dataType: int64
+		isHidden
+		lineageTag: a69fa71b-7873-5f65-9099-143528d29cd8
+		summarizeBy: none
+		sourceColumn: var_breaches
+
+	column var_days
+		dataType: int64
+		isHidden
+		lineageTag: 4737c0c9-4d90-5245-9d4a-23229477c51a
+		summarizeBy: none
+		sourceColumn: var_days
+
+	column kupiec_p
+		dataType: double
+		isHidden
+		lineageTag: 13cd40b3-775b-5696-9b15-e21246a82f45
+		summarizeBy: none
+		sourceColumn: kupiec_p
+
+	partition Portfolio = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "portfolio_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"report_month", "currency", "return_1m", "return_12m", "volatility_1y", "var_95_1d", "shortfall_95_1d", "max_drawdown_1y", "var_breaches", "var_days", "kupiec_p"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"report_month", type date}, {"currency", type text}, {"return_1m", type number}, {"return_12m", type number}, {"volatility_1y", type number}, {"var_95_1d", type number}, {"shortfall_95_1d", type number}, {"max_drawdown_1y", type number}, {"var_breaches", Int64.Type}, {"var_days", Int64.Type}, {"kupiec_p", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"report_month", "Month end"}, {"currency", "Currency"}})
+				in
+				    Renamed
+

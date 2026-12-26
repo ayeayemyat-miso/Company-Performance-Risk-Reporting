@@ -1,0 +1,72 @@
+table 'Strength areas'
+	lineageTag: df16ae0c-1091-5f05-b279-fabbedb53d8f
+
+	/// 0 to 100. Empty when there is not enough data
+	measure 'Leverage points' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM('Strength areas'[points]), 'Strength areas'[area] = "Leverage", 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0
+		lineageTag: fb3285e7-4a7f-555e-a4c4-8aecb34373af
+
+	/// 0 to 100. Empty when there is not enough data
+	measure 'Cash flow points' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM('Strength areas'[points]), 'Strength areas'[area] = "Cash flow", 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0
+		lineageTag: bd7ea340-ff46-5575-bcd9-06a849ed0227
+
+	/// 0 to 100. Empty when there is not enough data
+	measure 'Profitability points' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM('Strength areas'[points]), 'Strength areas'[area] = "Profitability", 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0
+		lineageTag: 47827143-4ba0-506e-abac-b179bb506138
+
+	/// 0 to 100. Empty when there is not enough data
+	measure 'Interest cover points' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM('Strength areas'[points]), 'Strength areas'[area] = "Interest cover", 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0
+		lineageTag: 7b909d5d-9618-5350-919b-9e1198f69f53
+
+	/// 0 to 100. Empty when there is not enough data
+	measure 'Liquidity points' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM('Strength areas'[points]), 'Strength areas'[area] = "Liquidity", 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0
+		lineageTag: c0e514ef-3f09-59f7-bffb-df1d2bed8040
+
+	column report_month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 6c91072d-a1fa-5944-8821-e73fc4868e01
+		summarizeBy: none
+		sourceColumn: report_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 43ae11fc-f852-5c15-9567-5e61df371e39
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column area
+		dataType: string
+		isHidden
+		lineageTag: 96802158-e9b8-5209-aac1-e6a1ba085635
+		summarizeBy: none
+		sourceColumn: area
+
+	column points
+		dataType: double
+		isHidden
+		lineageTag: ec958f7a-6579-564e-acbf-dc89ecbd4039
+		summarizeBy: none
+		sourceColumn: points
+
+	partition 'Strength areas' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "strength_area.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"report_month", "ticker", "area", "points"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"report_month", type date}, {"ticker", type text}, {"area", type text}, {"points", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {})
+				in
+				    Renamed
+

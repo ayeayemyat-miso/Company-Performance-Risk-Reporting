@@ -1,0 +1,131 @@
+table Risk
+	lineageTag: b9aa1e35-ee28-5b49-b00b-52136db6b807
+
+	/// Including dividends
+	measure 'Month return' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Risk[return_1m]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 105bf076-074d-5658-8a9e-108d3ffb4fb0
+
+	/// Including dividends
+	measure '12-month return' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Risk[return_12m]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 80763bca-e4a2-51f9-838d-903acc7a8de0
+
+	/// Yearly, from the last 252 daily returns
+	measure Volatility = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Risk[volatility_1y]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c32d8deb-1b99-5897-8d1f-f5bccc62dccd
+
+	/// Against the S&P 500 fund SPY, one year
+	measure Beta = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Risk[beta_1y]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.00
+		lineageTag: 8b1c4208-1ef4-52a4-a819-2cb90549a440
+
+	/// Loss passed on about 1 day in 20
+	measure 'VaR 95% 1-day' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Risk[var_95_1d]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.00%
+		lineageTag: 47222b4b-1ab9-5565-af20-504a06ba1d9d
+
+	/// Expected shortfall
+	measure 'Average loss beyond VaR' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Risk[shortfall_95_1d]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.00%
+		lineageTag: 81825821-9f45-50a7-ae6f-a506eb72db9f
+
+	/// Price against its 12-month high
+	measure 'Below 12-month high' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Risk[drawdown_now]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a033e719-0d80-5781-80e5-b1c8a8ee808f
+
+	column report_month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: bd29c018-8157-54f5-81be-296c95a14ef0
+		summarizeBy: none
+		sourceColumn: report_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 1b27564b-3a48-5a50-9bd4-6e3a280a94c3
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column return_1m
+		dataType: double
+		isHidden
+		lineageTag: fd05a4a6-7e9b-5839-b1da-c5867bb6b0ad
+		summarizeBy: none
+		sourceColumn: return_1m
+
+	column return_12m
+		dataType: double
+		isHidden
+		lineageTag: afa8cf2e-22e9-53c5-8759-0c0c4caefd05
+		summarizeBy: none
+		sourceColumn: return_12m
+
+	column volatility_1y
+		dataType: double
+		isHidden
+		lineageTag: 0c6e0c17-c22a-50fa-9fe7-425a79fd2af0
+		summarizeBy: none
+		sourceColumn: volatility_1y
+
+	column volatility_ratio
+		dataType: double
+		isHidden
+		lineageTag: 416dee9b-d036-58e3-aeaf-f43f5c380f34
+		summarizeBy: none
+		sourceColumn: volatility_ratio
+
+	column beta_1y
+		dataType: double
+		isHidden
+		lineageTag: 0b240854-2f2e-5f22-8463-128464486ab3
+		summarizeBy: none
+		sourceColumn: beta_1y
+
+	column var_95_1d
+		dataType: double
+		isHidden
+		lineageTag: 826ad994-4331-5004-a1d2-bc2e58904973
+		summarizeBy: none
+		sourceColumn: var_95_1d
+
+	column shortfall_95_1d
+		dataType: double
+		isHidden
+		lineageTag: 22d950cb-1bad-5e7e-a4ff-602875c4bea9
+		summarizeBy: none
+		sourceColumn: shortfall_95_1d
+
+	column max_drawdown_1y
+		dataType: double
+		isHidden
+		lineageTag: de524e7c-e3a2-5635-bfd9-e0817ac29d45
+		summarizeBy: none
+		sourceColumn: max_drawdown_1y
+
+	column drawdown_now
+		dataType: double
+		isHidden
+		lineageTag: 81df6a0d-1685-5f65-bfef-238e2b3e1961
+		summarizeBy: none
+		sourceColumn: drawdown_now
+
+	partition Risk = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "risk_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"report_month", "ticker", "return_1m", "return_12m", "volatility_1y", "volatility_ratio", "beta_1y", "var_95_1d", "shortfall_95_1d", "max_drawdown_1y", "drawdown_now"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"report_month", type date}, {"ticker", type text}, {"return_1m", type number}, {"return_12m", type number}, {"volatility_1y", type number}, {"volatility_ratio", type number}, {"beta_1y", type number}, {"var_95_1d", type number}, {"shortfall_95_1d", type number}, {"max_drawdown_1y", type number}, {"drawdown_now", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {})
+				in
+				    Renamed
+

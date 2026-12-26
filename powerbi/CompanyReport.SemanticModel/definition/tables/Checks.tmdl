@@ -1,0 +1,66 @@
+table Checks
+	lineageTag: 90344686-82e3-5085-ab00-9807a034e678
+
+	/// Latest approved run
+	measure 'Checks passed' = COUNTROWS(FILTER(Checks, Checks[Result] = "pass")) & " of " & COUNTROWS(Checks)
+		lineageTag: f6616918-5c61-5bf2-8010-39b437241848
+
+	/// A person must read these
+	measure Warnings = COUNTROWS(FILTER(Checks, Checks[Result] = "warning")) + 0
+		formatString: 0
+		lineageTag: 780399cb-2aef-58a8-a9b3-a33176461e0d
+
+	/// A failed critical check stops the report
+	measure Failed = COUNTROWS(FILTER(Checks, Checks[Result] = "fail")) + 0
+		formatString: 0
+		lineageTag: 9821d094-d155-50d8-8f37-27f866f7b176
+
+	/// Items found by the check
+	measure 'Problems found' = SUM(Checks[problems])
+		formatString: 0
+		lineageTag: fd659ff8-f4fb-59e0-a261-bd1b714a06e0
+
+	column Check
+		dataType: string
+		lineageTag: 45bd3fcf-3d17-5c21-8e39-c84b0dec7e05
+		summarizeBy: none
+		sourceColumn: Check
+
+	column Critical
+		dataType: string
+		lineageTag: 41a70d31-42a2-5725-ba22-bc7aac315323
+		summarizeBy: none
+		sourceColumn: Critical
+
+	column Result
+		dataType: string
+		lineageTag: 81c89fa8-f214-5953-89ec-fa6175c6c22e
+		summarizeBy: none
+		sourceColumn: Result
+
+	column problems
+		dataType: int64
+		isHidden
+		lineageTag: eea00e68-0042-5be1-9b1d-613c27a21fcc
+		summarizeBy: none
+		sourceColumn: problems
+
+	column Detail
+		dataType: string
+		lineageTag: 551dc4a8-9f22-56b9-90ef-74f2d0c2bc7d
+		summarizeBy: none
+		sourceColumn: Detail
+
+	partition Checks = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "data_check.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"check_name", "critical", "status", "problems", "detail"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"check_name", type text}, {"critical", type text}, {"status", type text}, {"problems", Int64.Type}, {"detail", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"check_name", "Check"}, {"critical", "Critical"}, {"status", "Result"}, {"detail", "Detail"}})
+				in
+				    Renamed
+

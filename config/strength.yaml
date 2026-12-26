@@ -1,0 +1,61 @@
+# Financial Strength Score: 0 (weak) to 100 (strong), from published accounts only.
+# These rules are my own choices. They are NOT the method of S&P, KBRA or any other agency.
+# The score is not a credit rating, not a default probability and not investment advice.
+#
+# Each area gets 0 points at "weak", 100 points at "strong", and a straight line in between.
+# Score = average of the area points, using the weights below.
+# These rules were fixed before any published credit rating was collected (see docs/strength_score.md).
+
+minimum_weight: 80     # A score needs areas worth at least 80 of 100. Below that: "not enough data".
+minimum_reason: >
+  One missing area worth 20 or less can be left out, and the report says so. Leverage and cash flow (25 each) must both be there,
+  because a score without them would not answer the main question: can the company carry its debt?
+
+areas:
+  - code: leverage
+    label: Leverage
+    measure: Debt / (debt + equity)
+    unit: pct
+    weight: 25
+    weak: 0.80
+    strong: 0.10
+    why_weight: Debt is the direct source of financial risk, so it shares the largest weight.
+    why_limits: At 80% lenders have put in four times as much as the owners. At 10% debt hardly matters.
+  - code: cash_flow
+    label: Cash flow
+    measure: Operating cash flow (12 months) / debt
+    unit: pct
+    weight: 25
+    weak: 0.05
+    strong: 0.50
+    why_weight: Debt is repaid with cash, not with profit, so it shares the largest weight.
+    why_limits: At 5% it would take 20 years of cash flow to repay the debt. At 50% it takes two.
+  - code: profitability
+    label: Profitability
+    measure: Profit before interest and tax (12 months) / assets
+    unit: pct
+    weight: 20
+    weak: 0.00
+    strong: 0.20
+    why_weight: Profit is the first protection, but it can change quickly.
+    why_limits: At 0% the assets earn nothing. At 20% they earn back their book value in five years. Assets are used, not sales, because retailers have thin margins by nature.
+  - code: interest_cover
+    label: Interest cover
+    measure: Profit before interest and tax (12 months) / interest expense
+    unit: x
+    weight: 20
+    weak: 1.0
+    strong: 15.0
+    why_weight: Shows whether today's interest is affordable. Less than leverage because old cheap loans can flatter it.
+    why_limits: At 1 time all profit goes to interest. At 15 times profit could fall by 90% and still cover it.
+  - code: liquidity
+    label: Liquidity
+    measure: Current assets / current liabilities
+    unit: x
+    weight: 10
+    weak: 0.5
+    strong: 2.0
+    why_weight: Smallest weight. Large companies can borrow quickly, and retailers run safely below 1.
+    why_limits: At 0.5 half of the bills due within a year are covered. At 2.0 they are covered twice.
+
+# Size is left out on purpose. All 20 companies are very large, and size would reward them for being big, not for sound accounts.

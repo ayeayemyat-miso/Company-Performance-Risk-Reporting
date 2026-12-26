@@ -1,0 +1,945 @@
+cultureInfo en-IE
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "company.company": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Company",
+			          "ConceptualProperty": "Company"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Company": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "company.sector": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Company",
+			          "ConceptualProperty": "Sector"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sector": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "results.revenue_bn": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Results",
+			          "ConceptualProperty": "Revenue ($bn)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Revenue $bn": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "results.revenue_growth": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Results",
+			          "ConceptualProperty": "Revenue growth"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Growth": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "results.profit_margin": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Results",
+			          "ConceptualProperty": "Profit margin"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Margin": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "results.margin_change_points": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Results",
+			          "ConceptualProperty": "Margin change (points)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Margin change, pts": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "results.alerts": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Results",
+			          "ConceptualProperty": "Alerts"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Alerts": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "risk.column12month_return": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Risk",
+			          "ConceptualProperty": "12-month return"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "12m return": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "risk.month_return": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Risk",
+			          "ConceptualProperty": "Month return"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "risk.volatility": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Risk",
+			          "ConceptualProperty": "Volatility"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Volatility": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "risk.beta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Risk",
+			          "ConceptualProperty": "Beta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Beta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "risk.var_95_1day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Risk",
+			          "ConceptualProperty": "VaR 95% 1-day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "VaR 95%": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "risk.average_loss_beyond_var": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Risk",
+			          "ConceptualProperty": "Average loss beyond VaR"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Average loss beyond VaR": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "risk.below_12month_high": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Risk",
+			          "ConceptualProperty": "Below 12-month high"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Below 12m high": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "alerts.severity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Alerts",
+			          "ConceptualProperty": "Severity"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Severity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "alerts.alert": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Alerts",
+			          "ConceptualProperty": "Alert"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Why": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Alert": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "quarters.quarter_revenue_bn": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Quarters",
+			          "ConceptualProperty": "Quarter revenue ($bn)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Revenue, $bn": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "quarters.quarter_margin": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Quarters",
+			          "ConceptualProperty": "Quarter margin"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Profit margin": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ratio_name.ratio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Ratio name",
+			          "ConceptualProperty": "Ratio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ratio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ratios.ratio_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Ratios",
+			          "ConceptualProperty": "Ratio value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Company": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ratios.ratio_last_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Ratios",
+			          "ConceptualProperty": "Ratio last year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Last year": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ratios.sector_median": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Ratios",
+			          "ConceptualProperty": "Sector median"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sector median": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ratios.sector_rank": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Ratios",
+			          "ConceptualProperty": "Sector rank"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rank of 4": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "comments.what_happened": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comments",
+			          "ConceptualProperty": "What happened"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Written by fixed rules from the figures": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strength.strength_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strength",
+			          "ConceptualProperty": "Strength score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Score": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strength.strength_a_year_ago": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strength",
+			          "ConceptualProperty": "Strength a year ago"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Year ago": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strength.weak_points": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strength",
+			          "ConceptualProperty": "Weak points"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Weak points": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strength.no_data_for": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strength",
+			          "ConceptualProperty": "No data for"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "No data for": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strength_areas.leverage_points": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strength areas",
+			          "ConceptualProperty": "Leverage points"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Leverage": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strength_areas.cash_flow_points": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strength areas",
+			          "ConceptualProperty": "Cash flow points"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cash flow": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strength_areas.profitability_points": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strength areas",
+			          "ConceptualProperty": "Profitability points"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Profitability": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strength_areas.interest_cover_points": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strength areas",
+			          "ConceptualProperty": "Interest cover points"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Interest cover": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strength_areas.liquidity_points": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strength areas",
+			          "ConceptualProperty": "Liquidity points"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Liquidity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "portfolio.currency": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Portfolio",
+			          "ConceptualProperty": "Currency"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Currency": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "portfolio.return_in_12_months": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Portfolio",
+			          "ConceptualProperty": "Return in 12 months"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "12m return": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "portfolio.yearly_volatility": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Portfolio",
+			          "ConceptualProperty": "Yearly volatility"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Volatility": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "portfolio.breaches": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Portfolio",
+			          "ConceptualProperty": "Breaches"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "VaR breaches": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "portfolio.kupiec_pvalue": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Portfolio",
+			          "ConceptualProperty": "Kupiec p-value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "p-value": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "risk_trend.months_rejected": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Risk trend",
+			          "ConceptualProperty": "Months rejected"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Months failed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "checks.check": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Checks",
+			          "ConceptualProperty": "Check"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Check": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "checks.critical": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Checks",
+			          "ConceptualProperty": "Critical"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Critical": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "checks.result": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Checks",
+			          "ConceptualProperty": "Result"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Result": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "checks.problems_found": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Checks",
+			          "ConceptualProperty": "Problems found"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Problems": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "checks.detail": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Checks",
+			          "ConceptualProperty": "Detail"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Detail": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,29 @@
+table Comments
+	lineageTag: 97b61b4e-1117-5ad0-b27f-e673d1649b8d
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 882e4ca6-7ec2-54f4-b6c1-6fc4c9944150
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column 'What happened'
+		dataType: string
+		lineageTag: f0c26e6b-f038-55ca-95c6-f8e2ea520693
+		summarizeBy: none
+		sourceColumn: What happened
+
+	partition Comments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "comment.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"ticker", "comment"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"ticker", type text}, {"comment", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"comment", "What happened"}})
+				in
+				    Renamed
+

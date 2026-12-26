@@ -1,0 +1,31 @@
+table Month
+	lineageTag: 77cc4ad3-f5ad-54ba-ae03-09854ee30c19
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 55dd8c0c-5dbb-5232-a1f5-ef11c11295f5
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Report
+		dataType: string
+		lineageTag: 261fa01f-68c7-5c9a-b372-796179f5611c
+		summarizeBy: none
+		sourceColumn: Report
+
+	partition Month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "portfolio_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.Distinct(Table.SelectColumns(Headers, {"report_month"})),
+				    Typed = Table.TransformColumnTypes(Kept, {{"report_month", type date}}, "en-US"),
+				    Named = Table.RenameColumns(Typed, {{"report_month", "Month"}}),
+				    WithLabel = Table.AddColumn(Named, "Report", each Date.ToText([Month], [Format = "yyyy-MM"]), type text)
+				in
+				    WithLabel
+

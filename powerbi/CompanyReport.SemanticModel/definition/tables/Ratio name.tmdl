@@ -1,0 +1,39 @@
+table 'Ratio name'
+	lineageTag: e2beefba-f679-5466-985f-fc96eccbb2b5
+
+	column key
+		dataType: string
+		isHidden
+		lineageTag: 24f5428e-25a4-5059-af42-cb49d7bc7159
+		summarizeBy: none
+		sourceColumn: key
+
+	column Ratio
+		dataType: string
+		lineageTag: acd7cb05-1c21-524a-b352-5dcf9b06556d
+		summarizeBy: none
+		sourceColumn: Ratio
+		sortByColumn: order
+
+	column order
+		dataType: int64
+		isHidden
+		lineageTag: b80f4015-0fcc-5fb7-95b9-e962f3753964
+		summarizeBy: none
+		sourceColumn: order
+
+	column form
+		dataType: string
+		isHidden
+		lineageTag: e8e88afb-98dc-51bd-9b2e-1ecda4b196b1
+		summarizeBy: none
+		sourceColumn: form
+
+	partition 'Ratio name' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [key = text, Ratio = text, order = Int64.Type, form = text], {{"revenue_growth_yoy", "Revenue growth", 1, "0.0%"}, {"gross_margin", "Gross margin", 2, "0.0%"}, {"operating_margin", "Operating margin", 3, "0.0%"}, {"pretax_margin", "Pre-tax margin", 4, "0.0%"}, {"net_margin", "Net margin", 5, "0.0%"}, {"return_on_equity_ttm", "Return on equity, 12m", 6, "0.0%"}, {"cash_flow_margin_ttm", "Cash flow / revenue, 12m", 7, "0.0%"}, {"current_ratio", "Current ratio", 8, "0.00"}, {"liabilities_to_equity", "Liabilities to equity", 9, "0.00"}, {"interest_cover_ttm", "Interest cover, 12m", 10, "0.0"}})
+				in
+				    Source
+

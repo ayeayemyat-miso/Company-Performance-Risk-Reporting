@@ -1,0 +1,31 @@
+# 20 US-listed companies that file 10-K and 10-Q reports with the SEC.
+# Banks and insurers are left out on purpose: their ratios mean something different.
+# "irish_domiciled" is the legal home of the parent company, not where it trades.
+companies:
+  - {ticker: AAPL, cik: 320193,  name: Apple,              sector: Technology}
+  - {ticker: MSFT, cik: 789019,  name: Microsoft,          sector: Technology}
+  - {ticker: NVDA, cik: 1045810, name: NVIDIA,             sector: Technology}
+  - {ticker: ACN,  cik: 1467373, name: Accenture,          sector: Technology, irish_domiciled: true}
+  - {ticker: JNJ,  cik: 200406,  name: Johnson & Johnson,  sector: Healthcare}
+  - {ticker: PFE,  cik: 78003,   name: Pfizer,             sector: Healthcare}
+  - {ticker: ABT,  cik: 1800,    name: Abbott,             sector: Healthcare}
+  - {ticker: MDT,  cik: 1613103, name: Medtronic,          sector: Healthcare, irish_domiciled: true}
+  - {ticker: WMT,  cik: 104169,  name: Walmart,            sector: Consumer}
+  - {ticker: COST, cik: 909832,  name: Costco,             sector: Consumer}
+  - {ticker: PG,   cik: 80424,   name: Procter & Gamble,   sector: Consumer}
+  - {ticker: KO,   cik: 21344,   name: Coca-Cola,          sector: Consumer}
+  - {ticker: CAT,  cik: 18230,   name: Caterpillar,        sector: Industrials}
+  - {ticker: HON,  cik: 773840,  name: Honeywell,          sector: Industrials}
+  - {ticker: ETN,  cik: 1551182, name: Eaton,              sector: Industrials, irish_domiciled: true}
+  - {ticker: TT,   cik: 1466258, name: Trane Technologies, sector: Industrials, irish_domiciled: true}
+  - {ticker: COP,  cik: 1163165, name: ConocoPhillips,     sector: Energy & Materials}
+  - {ticker: CVX,  cik: 93410,   name: Chevron,            sector: Energy & Materials}
+  - {ticker: LIN,  cik: 1707925, name: Linde,              sector: Energy & Materials}
+  - {ticker: SHW,  cik: 89800,   name: Sherwin-Williams,   sector: Energy & Materials}
+
+# Ratios that would mislead for one company, with the reason shown in the report.
+not_comparable:
+  CVX: {gross_margin: "Reported cost line covers purchased oil and products only"}
+  COP: {gross_margin: "Reported cost line covers purchased commodities only"}
+  LIN: {gross_margin: "Cost of sales is reported without depreciation", interest_cover_ttm: "Quarterly interest is published only after taking off interest income"}
+  ETN: {interest_cover_ttm: "Interest is published only after taking off interest income"}

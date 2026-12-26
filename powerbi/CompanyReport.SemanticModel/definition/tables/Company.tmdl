@@ -1,0 +1,41 @@
+table Company
+	lineageTag: b4a05152-58ac-587f-ae59-af4afce1d209
+
+	column Ticker
+		dataType: string
+		lineageTag: 387631cd-6920-5280-89a5-a14c4e5dbd87
+		summarizeBy: none
+		sourceColumn: Ticker
+
+	column Company
+		dataType: string
+		lineageTag: b029181c-d92c-5557-b8ab-00ea8c23928b
+		summarizeBy: none
+		sourceColumn: Company
+
+	column Sector
+		dataType: string
+		lineageTag: 3ea78fd4-4368-5a2d-9da8-d213dc1c1509
+		summarizeBy: none
+		sourceColumn: Sector
+
+	column irish_domiciled
+		dataType: string
+		isHidden
+		lineageTag: ad73682b-37e4-5123-be82-a4e5b20f960e
+		summarizeBy: none
+		sourceColumn: irish_domiciled
+
+	partition Company = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "company.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"ticker", "name", "sector", "irish_domiciled"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"ticker", type text}, {"name", type text}, {"sector", type text}, {"irish_domiciled", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"ticker", "Ticker"}, {"name", "Company"}, {"sector", "Sector"}})
+				in
+				    Renamed
+

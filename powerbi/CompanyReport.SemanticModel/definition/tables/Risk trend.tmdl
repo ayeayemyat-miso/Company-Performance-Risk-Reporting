@@ -1,0 +1,55 @@
+table 'Risk trend'
+	lineageTag: d34cba2c-5b7f-5f88-a9a2-cbddeca41821
+
+	/// Months of the last 24 with a p-value below 0.05. The periods overlap
+	measure 'Months rejected' = COUNTROWS(FILTER('Risk trend', 'Risk trend'[kupiec_p] < 0.05 && 'Risk trend'[Currency] IN VALUES('Portfolio'[Currency]))) + 0
+		formatString: 0
+		lineageTag: c2d716e1-3be5-5f6f-aabf-9a2b59aedaac
+
+	/// 95%, one day
+	measure 'VaR in the month' = IF(HASONEVALUE('Risk trend'[Currency]), SUM('Risk trend'[var_95_1d]))
+		formatString: 0.00%
+		lineageTag: 8d67d0b4-4114-5cd2-b363-fa9440abd73f
+
+	column 'Month end'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: c72e0bce-bc82-578b-994c-d229a191e57c
+		summarizeBy: none
+		sourceColumn: Month end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Currency
+		dataType: string
+		lineageTag: 6b318d1f-6460-5c82-a4a1-f2ae874d895b
+		summarizeBy: none
+		sourceColumn: Currency
+
+	column var_95_1d
+		dataType: double
+		isHidden
+		lineageTag: 624349a9-ba44-5e04-aa00-a8f25f03c02f
+		summarizeBy: none
+		sourceColumn: var_95_1d
+
+	column kupiec_p
+		dataType: double
+		isHidden
+		lineageTag: 55a90482-d756-5ba2-baeb-3f1ec77321e4
+		summarizeBy: none
+		sourceColumn: kupiec_p
+
+	partition 'Risk trend' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "portfolio_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"report_month", "currency", "var_95_1d", "kupiec_p"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"report_month", type date}, {"currency", type text}, {"var_95_1d", type number}, {"kupiec_p", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"report_month", "Month end"}, {"currency", "Currency"}})
+				in
+				    Renamed
+

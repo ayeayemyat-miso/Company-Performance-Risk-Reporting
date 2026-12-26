@@ -1,0 +1,18 @@
+check_name,critical,status,problems,detail
+Assets equal liabilities plus equity,yes,pass,0,516 balance sheets
+Every company has a filing,yes,pass,0,20 companies
+Key figures present in the latest quarter,yes,pass,0,"Revenue, net income, assets, equity"
+No duplicate rows,yes,pass,0,"9,207 figures, 31,542 prices"
+No empty or negative prices,yes,pass,0,"31,542 prices"
+No missing trading days or exchange rates,yes,pass,0,"1,484 trading days, 1,515 exchange rates"
+Prices and exchange rate are current,yes,pass,0,Up to 2026-11-30
+SQL and Python give the same growth and margin,yes,pass,0,520 quarters
+SQL and Python give the same strength score,yes,pass,0,453 scores
+Daily price moves above 15% to look at (12 months),no,warning,4,ACN 2026-06-18: -18%; MSFT 2026-07-30: +16%; ACN 2026-10-01: +16%; NVDA 2026-11-23: +31%
+Filings are recent (135 days),no,pass,0,Oldest quarter: 2026-07-26
+Four quarters add up to the year (revenue),no,pass,0,101 financial years
+Gross profit equals revenue less cost of sales,no,pass,0,153 quarters
+Long-term debt lines add up to the reported total,no,warning,1,Pfizer 2020-12-31
+No restated or renamed items in the latest quarter,no,warning,3,"Honeywell: Accounts restated during the year, so the quarter cannot be separated (2 items); Honeywell: Last year restated since the 10-K, so no 12-month figure (5 items); Trane Technologies: Item name changed since the 10-K, so no 12-month figure (1 items)"
+No unusual net income in the last 4 quarters,no,warning,5,"Johnson & Johnson 2026-09-27: above pre-tax income, check for discontinued operations or a tax credit; Pfizer 2026-06-28: above pre-tax income, check for discontinued operations or a tax credit; Honeywell 2026-06-30: more than half of the 12-month profit, so return on equity is not typical; Pfizer 2026-03-29: more than half of the 12-month profit, so return on equity is not typical; Pfizer 2026-09-27: more than half of the 12-month profit, so return on equity is not typical"
+Quarter has the same length as last year,no,warning,1,Medtronic: 97 days against 90

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+# Raw downloads: share prices may not be republished, SEC files are large
+data/raw/
+# Generated reports
+output/
+# Power BI local settings and cache
+**/.pbi/
+*.abf
+~$*
+# S&P ratings are S&P's data: kept on this computer only
+config/published_ratings.yaml

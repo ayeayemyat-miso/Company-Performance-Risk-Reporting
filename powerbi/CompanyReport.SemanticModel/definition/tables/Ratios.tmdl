@@ -1,0 +1,121 @@
+table Ratios
+	lineageTag: 8109b47a-516d-5c93-b951-d488baeb4a6d
+
+	/// Empty when not comparable
+	measure 'Gross margin' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Ratios[value]), Ratios[ratio] = "gross_margin", 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7d682277-ab8f-52f5-8b55-8d6002b4185e
+
+	/// Net income / revenue
+	measure 'Net margin' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Ratios[value]), Ratios[ratio] = "net_margin", 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: aa5349ec-b76d-57ab-a12c-a351238e6879
+
+	/// Last 12 months
+	measure 'Return on equity' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Ratios[value]), Ratios[ratio] = "return_on_equity_ttm", 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 32072248-1e17-5392-a9a9-414be23a3c3d
+
+	/// Current assets / current liabilities
+	measure 'Current ratio' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Ratios[value]), Ratios[ratio] = "current_ratio", 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.00
+		lineageTag: 33578e83-9c1e-5bb0-8dc4-c9608c9d7810
+
+	/// All liabilities / equity
+	measure 'Liabilities to equity' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Ratios[value]), Ratios[ratio] = "liabilities_to_equity", 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.00
+		lineageTag: 89df3ab2-76bc-5038-828c-ba425ba3354f
+
+	/// Last 12 months
+	measure 'Interest cover' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Ratios[value]), Ratios[ratio] = "interest_cover_ttm", 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0
+		lineageTag: 530c6d3e-a043-57dd-9069-55bff71a9d2b
+
+	/// Company
+	measure 'Ratio value' = IF(HASONEVALUE(Company[Company]) && HASONEVALUE('Ratio name'[Ratio]), VAR v = CALCULATE(SUM(Ratios[value]), 'Month'[Month] = MAX('Month'[Month])) RETURN IF(ISBLANK(v), "n/a", FORMAT(v, SELECTEDVALUE('Ratio name'[form]))))
+		lineageTag: 0ffd112b-e76e-5304-bd07-e964442c8a82
+
+	/// Company, a year ago
+	measure 'Ratio last year' = IF(HASONEVALUE(Company[Company]) && HASONEVALUE('Ratio name'[Ratio]), VAR v = CALCULATE(SUM(Ratios[year_ago]), 'Month'[Month] = MAX('Month'[Month])) RETURN IF(ISBLANK(v), "n/a", FORMAT(v, SELECTEDVALUE('Ratio name'[form]))))
+		lineageTag: e536fe9f-3cdd-5c40-92f2-d5ea3f2cb643
+
+	/// Middle of the companies in the sector
+	measure 'Sector median' = IF(HASONEVALUE(Company[Company]) && HASONEVALUE('Ratio name'[Ratio]), VAR v = CALCULATE(SUM(Ratios[sector_median]), 'Month'[Month] = MAX('Month'[Month])) RETURN IF(ISBLANK(v), "n/a", FORMAT(v, SELECTEDVALUE('Ratio name'[form]))))
+		lineageTag: e330809c-e57e-56ad-bd32-03b9113067c6
+
+	/// 1 is the best
+	measure 'Sector rank' = IF(HASONEVALUE(Company[Company]) && HASONEVALUE('Ratio name'[Ratio]), VAR v = CALCULATE(SUM(Ratios[sector_rank]), 'Month'[Month] = MAX('Month'[Month])) RETURN IF(ISBLANK(v), "n/a", FORMAT(v, "0")))
+		lineageTag: 41c0fc88-cb7e-5e45-b683-dca3e009f48f
+
+	column report_month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: a01a1a58-a705-5064-86b9-3a3526df303b
+		summarizeBy: none
+		sourceColumn: report_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 1bbde4e0-d6e3-566e-9d9e-40f8c4e13804
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column ratio
+		dataType: string
+		isHidden
+		lineageTag: b28fd66f-af85-55b5-8031-ceedbf77a75c
+		summarizeBy: none
+		sourceColumn: ratio
+
+	column value
+		dataType: double
+		isHidden
+		lineageTag: 08c056c7-9e64-5eb1-a82b-cbfc2db181e4
+		summarizeBy: none
+		sourceColumn: value
+
+	column year_ago
+		dataType: double
+		isHidden
+		lineageTag: f5a2f0f2-794d-5c68-9347-c77f1e982fa0
+		summarizeBy: none
+		sourceColumn: year_ago
+
+	column sector_median
+		dataType: double
+		isHidden
+		lineageTag: 7a0a7b3a-3b35-5337-8487-6596822e8a87
+		summarizeBy: none
+		sourceColumn: sector_median
+
+	column sector_rank
+		dataType: int64
+		isHidden
+		lineageTag: af15ddd7-0dc9-5ed2-8de2-922e3567be85
+		summarizeBy: none
+		sourceColumn: sector_rank
+
+	column reason
+		dataType: string
+		isHidden
+		lineageTag: 09efd734-a94d-55ba-8bdd-9493382013c4
+		summarizeBy: none
+		sourceColumn: reason
+
+	partition Ratios = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "ratio_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"report_month", "ticker", "ratio", "value", "year_ago", "sector_median", "sector_rank", "reason"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"report_month", type date}, {"ticker", type text}, {"ratio", type text}, {"value", type number}, {"year_ago", type number}, {"sector_median", type number}, {"sector_rank", Int64.Type}, {"reason", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {})
+				in
+				    Renamed
+

@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!config
+!sql
+!reporting
+**/__pycache__

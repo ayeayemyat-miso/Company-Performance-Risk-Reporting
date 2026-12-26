@@ -1,0 +1,21 @@
+ticker,name,sector,irish_domiciled
+KO,Coca-Cola,Consumer,False
+COST,Costco,Consumer,False
+PG,Procter & Gamble,Consumer,False
+WMT,Walmart,Consumer,False
+CVX,Chevron,Energy & Materials,False
+COP,ConocoPhillips,Energy & Materials,False
+LIN,Linde,Energy & Materials,False
+SHW,Sherwin-Williams,Energy & Materials,False
+ABT,Abbott,Healthcare,False
+JNJ,Johnson & Johnson,Healthcare,False
+MDT,Medtronic,Healthcare,True
+PFE,Pfizer,Healthcare,False
+CAT,Caterpillar,Industrials,False
+ETN,Eaton,Industrials,True
+HON,Honeywell,Industrials,False
+TT,Trane Technologies,Industrials,True
+ACN,Accenture,Technology,True
+AAPL,Apple,Technology,False
+MSFT,Microsoft,Technology,False
+NVDA,NVIDIA,Technology,False

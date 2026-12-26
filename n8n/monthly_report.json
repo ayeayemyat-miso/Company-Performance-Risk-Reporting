@@ -1,0 +1,384 @@
+{
+  "name": "Monthly company report",
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "On day 5 at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 5 * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-2",
+      "name": "Run the report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://reporting:8000/runs",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SET_IN_N8N",
+          "name": "Reporting API key"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "node-3",
+      "name": "Ready for approval?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "Ready for approval?",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "waiting",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-4",
+      "name": "Ask for approval",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        680,
+        -200
+      ],
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "SET_YOUR_CHAT_ID",
+        "responseType": "approval",
+        "message": "=Company report {{ $json.month }}, run {{ $json.run_id }}\n\n{{ $json.summary.join('\\n') }}\n\nWarnings to read:\n{{ $json.checks.map(c => ('- ' + c.check_name + ': ' + c.detail).slice(0, 400).replace(/[_*`\\[\\]]/g, ' ')).join('\\n') || 'none' }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve",
+            "disapproveLabel": "Reject"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 5,
+              "resumeUnit": "days"
+            }
+          },
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "SET_IN_N8N",
+          "name": "Telegram bot"
+        }
+      }
+    },
+    {
+      "id": "node-5",
+      "name": "Was there an answer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        900,
+        -200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "Was there an answer?",
+              "leftValue": "={{ $json.data?.approved !== undefined }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-6",
+      "name": "Save the decision",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        -300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://reporting:8000/runs/{{ $('Run the report').item.json.run_id }}/decision",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ approve: $json.data.approved, person: \"SET_APPROVER_NAME\", note: \"Decided in Telegram\" }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SET_IN_N8N",
+          "name": "Reporting API key"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "node-7",
+      "name": "Confirm",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1360,
+        -380
+      ],
+      "parameters": {
+        "chatId": "SET_YOUR_CHAT_ID",
+        "text": "=Run {{ $json.run_id }} is <b>{{ $json.status }}</b>.{{ $json.status === 'approved' ? ' The Power BI files are updated.' : '' }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "SET_IN_N8N",
+          "name": "Telegram bot"
+        }
+      }
+    },
+    {
+      "id": "node-8",
+      "name": "No answer",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        -100
+      ],
+      "parameters": {
+        "chatId": "SET_YOUR_CHAT_ID",
+        "text": "=Run {{ $('Run the report').item.json.run_id }} had no answer in 5 days. It is still waiting and nothing was released.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "SET_IN_N8N",
+          "name": "Telegram bot"
+        }
+      }
+    },
+    {
+      "id": "node-9",
+      "name": "Report stopped",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        680,
+        20
+      ],
+      "parameters": {
+        "chatId": "SET_YOUR_CHAT_ID",
+        "text": "=<b>Report {{ $json.month }} is {{ $json.status }}</b>\n{{ ($json.message || '').replace(/&/g, '&amp;').replace(/</g, '&lt;') }}\nNothing was released.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "SET_IN_N8N",
+          "name": "Telegram bot"
+        }
+      }
+    },
+    {
+      "id": "node-10",
+      "name": "Service problem",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        220
+      ],
+      "parameters": {
+        "chatId": "SET_YOUR_CHAT_ID",
+        "text": "=<b>The reporting service did not answer correctly.</b>\n{{ String($json.error?.message || $json.error || 'unknown error').replace(/&/g, '&amp;').replace(/</g, '&lt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "SET_IN_N8N",
+          "name": "Telegram bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "On day 5 at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Run the report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run the report": {
+      "main": [
+        [
+          {
+            "node": "Ready for approval?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Service problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ready for approval?": {
+      "main": [
+        [
+          {
+            "node": "Ask for approval",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report stopped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask for approval": {
+      "main": [
+        [
+          {
+            "node": "Was there an answer?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Was there an answer?": {
+      "main": [
+        [
+          {
+            "node": "Save the decision",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the decision": {
+      "main": [
+        [
+          {
+            "node": "Confirm",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Service problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Dublin"
+  }
+}

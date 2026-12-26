@@ -1,0 +1,52 @@
+table Alerts
+	lineageTag: 152256b9-2851-53de-b71a-d3e28e310a17
+
+	column report_month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 76222993-a75d-5e2d-aa3f-2330a6595a61
+		summarizeBy: none
+		sourceColumn: report_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 5f19ebcb-b476-5fb4-8b76-e9fda8056c62
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column Severity
+		dataType: string
+		lineageTag: 851d5547-513b-5df9-aa62-58cce7169af4
+		summarizeBy: none
+		sourceColumn: Severity
+
+	column code
+		dataType: string
+		isHidden
+		lineageTag: 0a781013-cdc5-565b-b380-6dc1e8c89e03
+		summarizeBy: none
+		sourceColumn: code
+
+	column Alert
+		dataType: string
+		lineageTag: 59e4baca-6dae-52a8-b987-ff50de8d313c
+		summarizeBy: none
+		sourceColumn: Alert
+
+	partition Alerts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "alert.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"report_month", "ticker", "severity", "code", "message"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"report_month", type date}, {"ticker", type text}, {"severity", type text}, {"code", type text}, {"message", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"severity", "Severity"}, {"message", "Alert"}})
+				in
+				    Renamed
+

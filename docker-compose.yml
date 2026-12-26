@@ -1,0 +1,47 @@
+# Database and reporting service. n8n calls the service on the private network.
+services:
+  reporting-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: reporting
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: reporting
+    volumes:
+      - reporting_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reporting"]
+      interval: 5s
+      retries: 10
+    # Only this computer can reach the database, never the internet.
+    ports:
+      - "127.0.0.1:${DB_PORT:-5434}:5432"     # 5433 is the development database in the README
+    networks: [default]
+
+  reporting:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      reporting-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://reporting:${POSTGRES_PASSWORD}@reporting-db:5432/reporting
+      REPORT_API_KEY: ${REPORT_API_KEY:?Set REPORT_API_KEY in .env}
+      SEC_USER_AGENT: ${SEC_USER_AGENT:-company-reporting-portfolio-project/0.1}
+      RAW_DIR: /data/raw
+      OUTPUT_DIR: /data/output
+      EXPORT_DIR: /data/powerbi
+    volumes:
+      - reporting_files:/data
+    ports:
+      - "127.0.0.1:8020:8000"
+    networks: [default, n8n]
+
+networks:
+  n8n:
+    external: true
+    name: ${N8N_NETWORK:-n8n_default}
+
+volumes:
+  reporting_db:
+  reporting_files:

@@ -1,0 +1,91 @@
+table Quarters
+	lineageTag: 5ad7b00e-e8bc-5b09-a74a-5a033e054d2d
+
+	/// Revenue of the quarter
+	measure 'Quarter revenue ($bn)' = DIVIDE(IF(HASONEVALUE(Company[Company]), SUM(Quarters[revenue])), 1000000000)
+		formatString: #,0.0
+		lineageTag: 64a56752-be6e-5247-986c-5532af54a71d
+
+	/// Profit / revenue. The profit line of the latest quarter is used for every quarter; a quarter without it is empty
+	measure 'Quarter margin' = IF(HASONEVALUE(Company[Company]), SUM(Quarters[margin]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1a19cf2f-7bc8-5cb9-9bcf-57e238f897cb
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 401f5646-68fb-5f95-8749-7b52bfde88c2
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column Quarter
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 55694cfe-453f-5785-b31c-1bb26ade61fa
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column revenue
+		dataType: double
+		isHidden
+		lineageTag: de76eee5-4157-5f45-931a-85b1edf7f0c9
+		summarizeBy: none
+		sourceColumn: revenue
+
+	column revenue_growth
+		dataType: double
+		isHidden
+		lineageTag: ead647b4-d527-5578-b98d-3983b548e56d
+		summarizeBy: none
+		sourceColumn: revenue_growth
+
+	column profit_line
+		dataType: string
+		isHidden
+		lineageTag: 11903570-0f7e-5a96-9b38-9076dd84c75a
+		summarizeBy: none
+		sourceColumn: profit_line
+
+	column profit
+		dataType: double
+		isHidden
+		lineageTag: 902700e3-2ded-5e1e-bcc6-af1cc7a5fd7f
+		summarizeBy: none
+		sourceColumn: profit
+
+	column margin
+		dataType: double
+		isHidden
+		lineageTag: b93cd512-0004-5feb-8f58-511a4c982a5c
+		summarizeBy: none
+		sourceColumn: margin
+
+	column net_income
+		dataType: double
+		isHidden
+		lineageTag: e234e5ef-9f21-577e-b469-ee48fc4e92f5
+		summarizeBy: none
+		sourceColumn: net_income
+
+	column operating_cash_flow
+		dataType: double
+		isHidden
+		lineageTag: 577783ae-986b-5c5a-a3b3-64eeb052686e
+		summarizeBy: none
+		sourceColumn: operating_cash_flow
+
+	partition Quarters = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "quarter.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"ticker", "period_end", "revenue", "revenue_growth", "profit_line", "profit", "margin", "net_income", "operating_cash_flow"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"ticker", type text}, {"period_end", type date}, {"revenue", type number}, {"revenue_growth", type number}, {"profit_line", type text}, {"profit", type number}, {"margin", type number}, {"net_income", type number}, {"operating_cash_flow", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"period_end", "Quarter"}})
+				in
+				    Renamed
+

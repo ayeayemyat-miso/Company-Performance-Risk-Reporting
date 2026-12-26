@@ -1,0 +1,11 @@
+# Estimated rating from interest cover, large non-financial companies.
+# Source: Aswath Damodaran, NYU Stern, data as of January 2026, read 2026-12-25:
+# https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html
+# This is NOT an S&P rating. It uses one ratio only.
+#
+# His written definition is EBIT x (1 - tax rate) / interest expense, so after tax:
+# https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/variable.htm
+# My interest cover is before tax. I multiply it by (1 - tax_rate) to follow his definition.
+tax_rate: 0.21        # US federal rate, the same for every company. My assumption
+# rating: cover above or equal to this number
+lowest_cover: {AAA: 8.5, AA: 6.5, A+: 5.5, A: 4.25, A-: 3.0, BBB: 2.5, BB+: 2.25, BB: 2.0, B+: 1.75, B: 1.5, B-: 1.25, CCC: 0.8, CC: 0.65, C: 0.2, D: -100000}

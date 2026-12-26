@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 619.75395230826859,
+            "y": 179.1684549526733
+          },
+          "nodeIndex": "Ratios",
+          "nodeLineageTag": "8109b47a-516d-5c93-b951-d488baeb4a6d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 331.71540250394708,
+            "y": 491.02145282057427
+          },
+          "nodeIndex": "Risk",
+          "nodeLineageTag": "b9aa1e35-ee28-5b49-b00b-52136db6b807",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 625.10842391241727,
+            "y": 532.77444874085654
+          },
+          "nodeIndex": "Strength areas",
+          "nodeLineageTag": "df16ae0c-1091-5f05-b279-fabbedb53d8f",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.524049341728983,
+            "y": 1196.495692874993
+          },
+          "nodeIndex": "Alerts",
+          "nodeLineageTag": "152256b9-2851-53de-b71a-d3e28e310a17",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1445.8332640189606,
+            "y": 703.79304910707606
+          },
+          "nodeIndex": "Checks",
+          "nodeLineageTag": "90344686-82e3-5085-ab00-9807a034e678",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1211.8332640189608,
+            "y": 864.54321913120759
+          },
+          "nodeIndex": "Comments",
+          "nodeLineageTag": "97b61b4e-1117-5ad0-b27f-e673d1649b8d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 924.74838686063117,
+            "y": 1025.9390209165151
+          },
+          "nodeIndex": "Company",
+          "nodeLineageTag": "b4a05152-58ac-587f-ae59-af4afce1d209",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 338.38373247372817,
+            "y": 843.15204649262637
+          },
+          "nodeIndex": "Month",
+          "nodeLineageTag": "77cc4ad3-f5ad-54ba-ae03-09854ee30c19",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 844.77422176270238
+          },
+          "nodeIndex": "Portfolio",
+          "nodeLineageTag": "98d11919-8303-5c7c-a567-e76ee68a0209",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 638.027462297471,
+            "y": 1205.2265186280038
+          },
+          "nodeIndex": "Quarters",
+          "nodeLineageTag": "5ad7b00e-e8bc-5b09-a74a-5a033e054d2d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 594.761094203174,
+            "y": -50
+          },
+          "nodeIndex": "Ratio name",
+          "nodeLineageTag": "e2beefba-f679-5466-985f-fc96eccbb2b5",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 350.83600753213148,
+            "y": 1353.5860982141519
+          },
+          "nodeIndex": "Results",
+          "nodeLineageTag": "adab8c9a-6ad2-5855-8194-e08c7b05de35",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1729.8332640189606,
+            "y": 739.79304910707606
+          },
+          "nodeIndex": "Risk trend",
+          "nodeLineageTag": "d34cba2c-5b7f-5f88-a9a2-cbddeca41821",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 637.28761675314615,
+            "y": 882.038508848673
+          },
+          "nodeIndex": "Strength",
+          "nodeLineageTag": "9b4d68ce-c8cb-56b2-b418-e54bc702c60b",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

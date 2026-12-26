@@ -1,0 +1,47 @@
+# Which SEC (US GAAP XBRL) items feed each figure. The first item found in a filing is used.
+flows:            # amounts over a period
+  revenue:          [Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, SalesRevenueNet]
+  cost_of_sales:    [CostOfRevenue, CostOfGoodsAndServicesSold, CostOfGoodsSold, CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization]
+  gross_profit:     [GrossProfit]
+  operating_income: [OperatingIncomeLoss]
+  pretax_income:    [IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest, IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments]
+  # Interest on debt and finance leases, before interest income is taken off. Interest added to the cost of building assets is not in it.
+  interest_expense: [InterestExpense, InterestExpenseNonoperating, InterestExpenseDebt, InterestExpenseOperating, InterestAndDebtExpense]
+  interest_on_leases: []   # only for companies that show it on its own line. It is added to interest_expense.
+  net_interest:     []     # interest after interest income. Good enough to get profit before interest, not for interest cover.
+  net_income:       [NetIncomeLoss, NetIncomeLossAvailableToCommonStockholdersBasic, ProfitLoss]
+  total_profit:     [ProfitLoss, NetIncomeLoss]
+  operating_cash_flow: [NetCashProvidedByUsedInOperatingActivities, NetCashProvidedByUsedInOperatingActivitiesContinuingOperations]
+  capital_spending: [PaymentsToAcquirePropertyPlantAndEquipment, PaymentsToAcquireProductiveAssets]
+balances:         # amounts on a date
+  assets:              [Assets]
+  current_assets:      [AssetsCurrent]
+  current_liabilities: [LiabilitiesCurrent]
+  total_equity:        [StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, StockholdersEquity]
+  liabilities_and_equity: [LiabilitiesAndStockholdersEquity]
+  # Debt is not one item in the filings. total_debt = debt_long + (debt_current, or debt_short + debt_long_current).
+  # Finance leases are included only when a company puts them in the same line as its debt.
+  debt_current:        [DebtCurrent]
+  debt_short:          [ShortTermBorrowings, NotesAndLoansPayable, CommercialPaper, OtherShortTermBorrowings]
+  debt_long_current:   [LongTermDebtCurrent, LongTermDebtAndCapitalLeaseObligationsCurrent]
+  debt_long:           [LongTermDebtNoncurrent, LongTermDebtAndCapitalLeaseObligations]
+  debt_long_reported:  [LongTermDebt]      # only used to check the sum of the parts
+exceptions:        # one company needs other items than the list above
+  CVX:             # DebtCurrent in the annual report is before moving part of it to long-term, so the balance sheet lines are used
+    debt_current: []
+    debt_short: [ShortTermBorrowings]
+    debt_long_current: []
+    debt_long: [LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities]
+  WMT:             # Interest on debt and interest on finance leases are two lines
+    interest_on_leases: [FinanceLeaseInterestExpense]
+  LIN:             # The quarterly item is net of interest income. The amount before that is published once a year only.
+    interest_expense: []
+    net_interest: [InterestExpenseNonoperating]
+  ETN:             # The item is named "Interest expense - net". The amount before interest income is not in the data.
+    interest_expense: []
+    net_interest: [InterestExpenseNonoperating, InterestExpense, InterestExpenseOperating]
+  CAT:             # Reported separately for the machinery business and the finance arm. The total is not in the data.
+    debt_current: []
+    debt_short: []
+    debt_long_current: []
+    debt_long: []

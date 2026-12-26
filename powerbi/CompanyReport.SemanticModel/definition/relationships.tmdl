@@ -1,0 +1,64 @@
+relationship f33f253b-e4ee-563d-bb02-7b1e6599ab77
+	fromColumn: Results.ticker
+	toColumn: Company.Ticker
+
+relationship 2c4b0f03-a16c-540c-9390-45c4b5ddec34
+	fromColumn: Quarters.ticker
+	toColumn: Company.Ticker
+
+relationship 41a168e5-cf52-5ab5-b819-1cf6dba6857c
+	fromColumn: Ratios.ticker
+	toColumn: Company.Ticker
+
+relationship 10efddca-b4fe-5ffc-ba8c-c2c59bcd3832
+	fromColumn: Risk.ticker
+	toColumn: Company.Ticker
+
+relationship cccd58c8-3cc2-5efb-8821-9197fac3a5e5
+	fromColumn: Alerts.ticker
+	toColumn: Company.Ticker
+
+relationship ddcae064-0a57-52b2-99ae-8a22d5a53888
+	fromColumn: Comments.ticker
+	toColumn: Company.Ticker
+
+relationship 02eca562-404b-5f45-b0dc-04fa5f791bc6
+	fromColumn: Strength.ticker
+	toColumn: Company.Ticker
+
+relationship bbe48eb0-6c77-55a1-8fdd-161d6795f30d
+	fromColumn: 'Strength areas'.ticker
+	toColumn: Company.Ticker
+
+relationship 8187df25-f48b-5007-9657-5065613b2d83
+	fromColumn: Results.report_month
+	toColumn: Month.Month
+
+relationship 07490a7b-d735-5bca-bae5-2d18cd903dc1
+	fromColumn: Ratios.report_month
+	toColumn: Month.Month
+
+relationship 477c8bfc-7d6f-5dbe-9b73-baaa624879cb
+	fromColumn: Risk.report_month
+	toColumn: Month.Month
+
+relationship 2c48aebb-8670-5439-8f25-9abfc8645a54
+	fromColumn: Alerts.report_month
+	toColumn: Month.Month
+
+relationship 2beec723-8b34-5d1b-8389-7adfbee469ef
+	fromColumn: Strength.report_month
+	toColumn: Month.Month
+
+relationship d272ae00-35c1-54f1-bbc6-928fbbd456f3
+	fromColumn: 'Strength areas'.report_month
+	toColumn: Month.Month
+
+relationship 659ac4b6-ef7c-5731-8cb3-2beb860a5882
+	fromColumn: Portfolio.'Month end'
+	toColumn: Month.Month
+
+relationship 9fcb0ab8-d537-5b51-b0c6-552c349caebd
+	fromColumn: Ratios.ratio
+	toColumn: 'Ratio name'.key
+

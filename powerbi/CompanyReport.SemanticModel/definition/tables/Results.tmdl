@@ -1,0 +1,205 @@
+table Results
+	lineageTag: adab8c9a-6ad2-5855-8194-e08c7b05de35
+
+	/// Latest quarter, US dollars
+	measure 'Revenue ($bn)' = DIVIDE(IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Results[revenue]), 'Month'[Month] = MAX('Month'[Month]))), 1000000000)
+		formatString: #,0.0
+		lineageTag: 7f48adf8-cc9a-59b7-bd36-22849340cffb
+
+	/// Against the same quarter last year, from the same filing
+	measure 'Revenue growth' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Results[revenue_growth]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bdd90efc-9b48-5967-beaf-923960a60984
+
+	/// Operating income / revenue. Pre-tax income for companies that do not report operating income
+	measure 'Profit margin' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Results[margin]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8f4e7132-941d-5bad-a35f-12fbd3c45ab9
+
+	/// Against the same quarter last year
+	measure 'Margin change (points)' = (IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Results[margin]), 'Month'[Month] = MAX('Month'[Month]))) - IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Results[margin_last_year]), 'Month'[Month] = MAX('Month'[Month])))) * 100
+		formatString: +0.0;-0.0;0.0
+		lineageTag: c9196604-8763-5471-a623-5ec9c4599f69
+
+	/// Growth effect + margin effect
+	measure 'Profit change ($m)' = DIVIDE(IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Results[profit_change]), 'Month'[Month] = MAX('Month'[Month]))), 1000000)
+		formatString: #,0;-#,0;0
+		lineageTag: 186d3f92-595a-5b79-ab3d-2f257eb8a90a
+
+	/// Change in revenue x last year's margin
+	measure 'From sales growth ($m)' = DIVIDE(IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Results[growth_effect]), 'Month'[Month] = MAX('Month'[Month]))), 1000000)
+		formatString: #,0;-#,0;0
+		lineageTag: 389e5e95-6b72-5e55-b43c-c09e1912e309
+
+	/// Change in margin x this year's revenue
+	measure 'From margin ($m)' = DIVIDE(IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Results[margin_effect]), 'Month'[Month] = MAX('Month'[Month]))), 1000000)
+		formatString: #,0;-#,0;0
+		lineageTag: f7094127-9220-5bdb-a074-82ed368e7793
+
+	/// Revenue above the same quarter last year
+	measure 'Companies growing' = CALCULATE(COUNTROWS(FILTER(Results, Results[revenue_growth] > 0)), 'Month'[Month] = MAX('Month'[Month])) & " of " & CALCULATE(COUNT(Results[revenue_growth]), 'Month'[Month] = MAX('Month'[Month]))
+		lineageTag: 603d7e42-5b61-5d99-8cbf-ca60def79fcd
+
+	/// Companies with one alert or more
+	measure 'Companies to review' = CALCULATE(COUNTROWS(FILTER(Results, Results[high_alerts] + Results[medium_alerts] > 0)), 'Month'[Month] = MAX('Month'[Month])) + 0
+		formatString: 0
+		lineageTag: 083fa55b-a3d5-5320-80a5-58960ab60fc6
+
+	/// Alerts marked high
+	measure 'High alerts' = CALCULATE(SUM(Results[high_alerts]), 'Month'[Month] = MAX('Month'[Month])) + 0
+		formatString: 0
+		lineageTag: c530cf3b-387f-5eec-b78a-f8a0eae1b0f1
+
+	/// All alerts
+	measure Alerts = CALCULATE(SUM(Results[high_alerts]) + SUM(Results[medium_alerts]), 'Month'[Month] = MAX('Month'[Month])) + 0
+		formatString: 0
+		lineageTag: c6cb8628-ae81-55b4-892d-0a2e6aab9f51
+
+	/// Last selected month
+	measure 'Report month' = FORMAT(MAX('Month'[Month]), "MMMM yyyy")
+		lineageTag: 3712d033-f559-5443-833c-c3344e8ede1c
+
+	column report_month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 38f8407d-248b-5054-874b-b999afe7b744
+		summarizeBy: none
+		sourceColumn: report_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: c6bea820-2fbb-5384-b60d-2deec87b8307
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column 'Quarter end'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 8825571c-8970-58b1-9670-8e42ba2d85e0
+		summarizeBy: none
+		sourceColumn: Quarter end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Filed
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a10c6cbb-72e1-53d1-9cc0-fdeeadf93709
+		summarizeBy: none
+		sourceColumn: Filed
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column revenue
+		dataType: double
+		isHidden
+		lineageTag: f98556a6-5160-551a-b4cf-ec28152e4c33
+		summarizeBy: none
+		sourceColumn: revenue
+
+	column revenue_last_year
+		dataType: double
+		isHidden
+		lineageTag: 32914255-3cf6-530f-948b-00956130679f
+		summarizeBy: none
+		sourceColumn: revenue_last_year
+
+	column revenue_growth
+		dataType: double
+		isHidden
+		lineageTag: 6e6fc0c3-866f-57ce-ade5-4e0d729bc924
+		summarizeBy: none
+		sourceColumn: revenue_growth
+
+	column 'Profit line'
+		dataType: string
+		lineageTag: 20eba233-5b50-5d99-bd46-defd470cc965
+		summarizeBy: none
+		sourceColumn: Profit line
+
+	column profit
+		dataType: double
+		isHidden
+		lineageTag: 256fbb11-0784-5615-8414-75f563d46ac3
+		summarizeBy: none
+		sourceColumn: profit
+
+	column profit_last_year
+		dataType: double
+		isHidden
+		lineageTag: e0b0a179-f57c-593f-8476-f63b49158599
+		summarizeBy: none
+		sourceColumn: profit_last_year
+
+	column margin
+		dataType: double
+		isHidden
+		lineageTag: d26bcca9-0156-5917-a47d-8b794d419b31
+		summarizeBy: none
+		sourceColumn: margin
+
+	column margin_last_year
+		dataType: double
+		isHidden
+		lineageTag: adb2b882-24c8-5697-8b68-bb22f0476105
+		summarizeBy: none
+		sourceColumn: margin_last_year
+
+	column profit_change
+		dataType: double
+		isHidden
+		lineageTag: b429c850-e8aa-596a-acee-62b581580660
+		summarizeBy: none
+		sourceColumn: profit_change
+
+	column growth_effect
+		dataType: double
+		isHidden
+		lineageTag: 22139f05-6138-5389-9fac-ec608ce78b5a
+		summarizeBy: none
+		sourceColumn: growth_effect
+
+	column margin_effect
+		dataType: double
+		isHidden
+		lineageTag: 2359eefa-2409-5c32-953e-44f84845f90d
+		summarizeBy: none
+		sourceColumn: margin_effect
+
+	column high_alerts
+		dataType: int64
+		isHidden
+		lineageTag: 343641cd-5960-5d60-a236-84405c89f9da
+		summarizeBy: none
+		sourceColumn: high_alerts
+
+	column medium_alerts
+		dataType: int64
+		isHidden
+		lineageTag: fe8c575a-eba3-5e18-a600-c12f83d94f00
+		summarizeBy: none
+		sourceColumn: medium_alerts
+
+	column 'Filing number'
+		dataType: string
+		lineageTag: 4d484282-302a-5532-a080-ee2762c3bc35
+		summarizeBy: none
+		sourceColumn: Filing number
+
+	partition Results = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "company_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"report_month", "ticker", "period_end", "filed", "revenue", "revenue_last_year", "revenue_growth", "profit_line", "profit", "profit_last_year", "margin", "margin_last_year", "profit_change", "growth_effect", "margin_effect", "high_alerts", "medium_alerts", "accession"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"report_month", type date}, {"ticker", type text}, {"period_end", type date}, {"filed", type date}, {"revenue", type number}, {"revenue_last_year", type number}, {"revenue_growth", type number}, {"profit_line", type text}, {"profit", type number}, {"profit_last_year", type number}, {"margin", type number}, {"margin_last_year", type number}, {"profit_change", type number}, {"growth_effect", type number}, {"margin_effect", type number}, {"high_alerts", Int64.Type}, {"medium_alerts", Int64.Type}, {"accession", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"period_end", "Quarter end"}, {"filed", "Filed"}, {"profit_line", "Profit line"}, {"accession", "Filing number"}})
+				in
+				    Renamed
+

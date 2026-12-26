@@ -1,0 +1,205 @@
+report_month,ticker,severity,code,message
+2024-12-31,COP,high,revenue_fall,Revenue fell 8.5% on the same quarter last year
+2024-12-31,CVX,high,pretax_fall,Pre-tax margin fell 3.4 points on the same quarter last year
+2024-12-31,CVX,high,revenue_fall,Revenue fell 6.3% on the same quarter last year
+2024-12-31,JNJ,high,pretax_fall,Pre-tax margin fell 9.6 points on the same quarter last year
+2024-12-31,KO,high,margin_fall,Operating margin fell 6.2 points on the same quarter last year
+2024-12-31,PFE,high,low_cover,Interest cover is 2.3 times over the last 12 months
+2024-12-31,AAPL,medium,leverage_rise,Liabilities to equity rose by 0.74 in a year
+2024-12-31,COP,medium,liquidity_fall,Current ratio fell by 0.36 in a year
+2024-12-31,HON,medium,leverage_rise,Liabilities to equity rose by 0.64 in a year
+2024-12-31,MDT,medium,liquidity_fall,Current ratio fell by 0.45 in a year
+2024-12-31,MSFT,medium,liquidity_fall,Current ratio fell by 0.36 in a year
+2024-12-31,PFE,medium,liquidity_fall,Current ratio fell by 1.38 in a year
+2025-01-31,COP,high,revenue_fall,Revenue fell 8.5% on the same quarter last year
+2025-01-31,CVX,high,pretax_fall,Pre-tax margin fell 3.4 points on the same quarter last year
+2025-01-31,CVX,high,revenue_fall,Revenue fell 6.3% on the same quarter last year
+2025-01-31,JNJ,high,pretax_fall,Pre-tax margin fell 9.6 points on the same quarter last year
+2025-01-31,KO,high,margin_fall,Operating margin fell 6.2 points on the same quarter last year
+2025-01-31,PFE,high,low_cover,Interest cover is 2.3 times over the last 12 months
+2025-01-31,COP,medium,liquidity_fall,Current ratio fell by 0.36 in a year
+2025-01-31,HON,medium,leverage_rise,Liabilities to equity rose by 0.64 in a year
+2025-01-31,MDT,medium,liquidity_fall,Current ratio fell by 0.45 in a year
+2025-01-31,PFE,medium,liquidity_fall,Current ratio fell by 1.38 in a year
+2025-02-28,CAT,high,revenue_fall,Revenue fell 5.0% on the same quarter last year
+2025-02-28,HON,high,margin_fall,Operating margin fell 3.4 points on the same quarter last year
+2025-02-28,JNJ,high,pretax_fall,Pre-tax margin fell 5.3 points on the same quarter last year
+2025-02-28,MDT,medium,liquidity_fall,Current ratio fell by 0.40 in a year
+2025-03-31,CAT,high,revenue_fall,Revenue fell 5.0% on the same quarter last year
+2025-03-31,HON,high,margin_fall,Operating margin fell 3.4 points on the same quarter last year
+2025-03-31,JNJ,high,pretax_fall,Pre-tax margin fell 5.3 points on the same quarter last year
+2025-03-31,ETN,medium,deep_drawdown,Share price is 28% below its 12-month high
+2025-03-31,MDT,medium,liquidity_fall,Current ratio fell by 0.40 in a year
+2025-03-31,NVDA,medium,deep_drawdown,Share price is 27% below its 12-month high
+2025-04-30,CAT,high,revenue_fall,Revenue fell 5.0% on the same quarter last year
+2025-04-30,CAT,medium,deep_drawdown,Share price is 25% below its 12-month high
+2025-04-30,COP,medium,deep_drawdown,Share price is 30% below its 12-month high
+2025-04-30,HON,medium,liquidity_fall,Current ratio fell by 0.41 in a year
+2025-04-30,MDT,medium,liquidity_fall,Current ratio fell by 0.40 in a year
+2025-04-30,NVDA,medium,deep_drawdown,Share price is 27% below its 12-month high
+2025-05-31,CAT,high,margin_fall,Operating margin fell 4.2 points on the same quarter last year
+2025-05-31,CAT,high,revenue_fall,Revenue fell 9.8% on the same quarter last year
+2025-05-31,CVX,high,pretax_fall,Pre-tax margin fell 4.5 points on the same quarter last year
+2025-05-31,NVDA,high,margin_fall,Operating margin fell 15.8 points on the same quarter last year
+2025-05-31,PFE,high,revenue_fall,Revenue fell 7.8% on the same quarter last year
+2025-05-31,HON,medium,liquidity_fall,Current ratio fell by 0.41 in a year
+2025-05-31,MDT,medium,liquidity_fall,Current ratio fell by 0.40 in a year
+2025-06-30,CAT,high,margin_fall,Operating margin fell 4.2 points on the same quarter last year
+2025-06-30,CAT,high,revenue_fall,Revenue fell 9.8% on the same quarter last year
+2025-06-30,CVX,high,pretax_fall,Pre-tax margin fell 4.5 points on the same quarter last year
+2025-06-30,NVDA,high,margin_fall,Operating margin fell 15.8 points on the same quarter last year
+2025-06-30,PFE,high,revenue_fall,Revenue fell 7.8% on the same quarter last year
+2025-06-30,HON,medium,liquidity_fall,Current ratio fell by 0.41 in a year
+2025-07-31,CAT,high,margin_fall,Operating margin fell 4.2 points on the same quarter last year
+2025-07-31,CAT,high,revenue_fall,Revenue fell 9.8% on the same quarter last year
+2025-07-31,CVX,high,pretax_fall,Pre-tax margin fell 4.5 points on the same quarter last year
+2025-07-31,NVDA,high,margin_fall,Operating margin fell 15.8 points on the same quarter last year
+2025-07-31,PFE,high,revenue_fall,Revenue fell 7.8% on the same quarter last year
+2025-07-31,SHW,high,pretax_fall,Pre-tax margin fell 3.1 points on the same quarter last year
+2025-07-31,ACN,medium,deep_drawdown,Share price is 32% below its 12-month high
+2025-07-31,HON,medium,leverage_rise,Liabilities to equity rose by 0.75 in a year
+2025-08-31,CAT,high,margin_fall,Operating margin fell 3.6 points on the same quarter last year
+2025-08-31,COP,high,pretax_fall,Pre-tax margin fell 5.3 points on the same quarter last year
+2025-08-31,CVX,high,pretax_fall,Pre-tax margin fell 4.5 points on the same quarter last year
+2025-08-31,CVX,high,revenue_fall,Revenue fell 12.4% on the same quarter last year
+2025-08-31,SHW,high,pretax_fall,Pre-tax margin fell 3.1 points on the same quarter last year
+2025-08-31,ACN,medium,deep_drawdown,Share price is 34% below its 12-month high
+2025-08-31,ETN,medium,liquidity_fall,Current ratio fell by 0.32 in a year
+2025-08-31,HON,medium,leverage_rise,Liabilities to equity rose by 0.75 in a year
+2025-09-30,CAT,high,margin_fall,Operating margin fell 3.6 points on the same quarter last year
+2025-09-30,COP,high,pretax_fall,Pre-tax margin fell 5.3 points on the same quarter last year
+2025-09-30,CVX,high,pretax_fall,Pre-tax margin fell 4.5 points on the same quarter last year
+2025-09-30,CVX,high,revenue_fall,Revenue fell 12.4% on the same quarter last year
+2025-09-30,SHW,high,pretax_fall,Pre-tax margin fell 3.1 points on the same quarter last year
+2025-09-30,ACN,medium,deep_drawdown,Share price is 37% below its 12-month high
+2025-09-30,ETN,medium,liquidity_fall,Current ratio fell by 0.32 in a year
+2025-09-30,HON,medium,leverage_rise,Liabilities to equity rose by 0.75 in a year
+2025-10-31,CAT,high,margin_fall,Operating margin fell 3.6 points on the same quarter last year
+2025-10-31,COP,high,pretax_fall,Pre-tax margin fell 5.3 points on the same quarter last year
+2025-10-31,CVX,high,pretax_fall,Pre-tax margin fell 4.5 points on the same quarter last year
+2025-10-31,CVX,high,revenue_fall,Revenue fell 12.4% on the same quarter last year
+2025-10-31,ACN,medium,deep_drawdown,Share price is 37% below its 12-month high
+2025-10-31,ETN,medium,liquidity_fall,Current ratio fell by 0.32 in a year
+2025-11-30,COP,high,pretax_fall,Pre-tax margin fell 5.3 points on the same quarter last year
+2025-11-30,PFE,high,pretax_fall,Pre-tax margin fell 6.6 points on the same quarter last year
+2025-11-30,PFE,high,revenue_fall,Revenue fell 5.9% on the same quarter last year
+2025-11-30,ACN,medium,deep_drawdown,Share price is 37% below its 12-month high
+2025-12-31,COP,high,pretax_fall,Pre-tax margin fell 5.3 points on the same quarter last year
+2025-12-31,PFE,high,pretax_fall,Pre-tax margin fell 6.6 points on the same quarter last year
+2025-12-31,PFE,high,revenue_fall,Revenue fell 5.9% on the same quarter last year
+2025-12-31,ACN,medium,deep_drawdown,Share price is 32% below its 12-month high
+2026-01-31,COP,high,pretax_fall,Pre-tax margin fell 5.3 points on the same quarter last year
+2026-01-31,PFE,high,pretax_fall,Pre-tax margin fell 6.6 points on the same quarter last year
+2026-01-31,PFE,high,revenue_fall,Revenue fell 5.9% on the same quarter last year
+2026-01-31,ACN,medium,deep_drawdown,Share price is 33% below its 12-month high
+2026-02-28,CAT,high,margin_fall,Operating margin fell 4.1 points on the same quarter last year
+2026-02-28,COP,high,pretax_fall,Pre-tax margin fell 4.1 points on the same quarter last year
+2026-02-28,COP,high,revenue_fall,Revenue fell 5.9% on the same quarter last year
+2026-02-28,CVX,high,revenue_fall,Revenue fell 10.2% on the same quarter last year
+2026-02-28,KO,high,margin_fall,Operating margin fell 7.9 points on the same quarter last year
+2026-02-28,LIN,high,margin_fall,Operating margin fell 4.4 points on the same quarter last year
+2026-02-28,MDT,high,margin_fall,Operating margin fell 3.6 points on the same quarter last year
+2026-02-28,PFE,high,net_loss,Net loss in the latest quarter (net margin -9.4%)
+2026-02-28,PFE,high,pretax_fall,Pre-tax margin fell 9.3 points on the same quarter last year
+2026-02-28,ACN,medium,deep_drawdown,Share price is 41% below its 12-month high
+2026-02-28,HON,medium,leverage_rise,Liabilities to equity rose by 0.98 in a year
+2026-02-28,MSFT,medium,deep_drawdown,Share price is 27% below its 12-month high
+2026-02-28,NVDA,medium,liquidity_fall,Current ratio fell by 0.53 in a year
+2026-03-31,CAT,high,margin_fall,Operating margin fell 4.1 points on the same quarter last year
+2026-03-31,COP,high,pretax_fall,Pre-tax margin fell 4.1 points on the same quarter last year
+2026-03-31,COP,high,revenue_fall,Revenue fell 5.9% on the same quarter last year
+2026-03-31,CVX,high,revenue_fall,Revenue fell 10.2% on the same quarter last year
+2026-03-31,KO,high,margin_fall,Operating margin fell 7.9 points on the same quarter last year
+2026-03-31,LIN,high,margin_fall,Operating margin fell 4.4 points on the same quarter last year
+2026-03-31,MDT,high,margin_fall,Operating margin fell 3.6 points on the same quarter last year
+2026-03-31,PFE,high,net_loss,Net loss in the latest quarter (net margin -9.4%)
+2026-03-31,PFE,high,pretax_fall,Pre-tax margin fell 9.3 points on the same quarter last year
+2026-03-31,ACN,medium,deep_drawdown,Share price is 38% below its 12-month high
+2026-03-31,HON,medium,leverage_rise,Liabilities to equity rose by 0.98 in a year
+2026-03-31,MSFT,medium,deep_drawdown,Share price is 31% below its 12-month high
+2026-03-31,NVDA,medium,liquidity_fall,Current ratio fell by 0.53 in a year
+2026-04-30,ABT,high,margin_fall,Operating margin fell 4.3 points on the same quarter last year
+2026-04-30,CAT,high,margin_fall,Operating margin fell 4.1 points on the same quarter last year
+2026-04-30,COP,high,pretax_fall,Pre-tax margin fell 5.7 points on the same quarter last year
+2026-04-30,CVX,high,revenue_fall,Revenue fell 10.2% on the same quarter last year
+2026-04-30,JNJ,high,pretax_fall,Pre-tax margin fell 37.4 points on the same quarter last year
+2026-04-30,LIN,high,margin_fall,Operating margin fell 4.4 points on the same quarter last year
+2026-04-30,MDT,high,margin_fall,Operating margin fell 3.6 points on the same quarter last year
+2026-04-30,PFE,high,net_loss,Net loss in the latest quarter (net margin -9.4%)
+2026-04-30,PFE,high,pretax_fall,Pre-tax margin fell 9.3 points on the same quarter last year
+2026-04-30,ABT,medium,deep_drawdown,Share price is 33% below its 12-month high
+2026-04-30,ABT,medium,liquidity_fall,Current ratio fell by 0.39 in a year
+2026-04-30,ACN,medium,deep_drawdown,Share price is 44% below its 12-month high
+2026-04-30,HON,medium,leverage_rise,Liabilities to equity rose by 0.87 in a year
+2026-04-30,NVDA,medium,liquidity_fall,Current ratio fell by 0.53 in a year
+2026-05-31,ABT,high,margin_fall,Operating margin fell 4.3 points on the same quarter last year
+2026-05-31,COP,high,pretax_fall,Pre-tax margin fell 5.7 points on the same quarter last year
+2026-05-31,CVX,high,pretax_fall,Pre-tax margin fell 3.6 points on the same quarter last year
+2026-05-31,ETN,high,pretax_fall,Pre-tax margin fell 3.6 points on the same quarter last year
+2026-05-31,JNJ,high,pretax_fall,Pre-tax margin fell 37.4 points on the same quarter last year
+2026-05-31,MDT,high,margin_fall,Operating margin fell 3.6 points on the same quarter last year
+2026-05-31,ABT,medium,deep_drawdown,Share price is 37% below its 12-month high
+2026-05-31,ABT,medium,liquidity_fall,Current ratio fell by 0.39 in a year
+2026-05-31,ACN,medium,deep_drawdown,Share price is 41% below its 12-month high
+2026-05-31,ETN,medium,leverage_rise,Liabilities to equity rose by 0.67 in a year
+2026-05-31,HON,medium,leverage_rise,Liabilities to equity rose by 0.87 in a year
+2026-05-31,MDT,medium,deep_drawdown,Share price is 29% below its 12-month high
+2026-06-30,ABT,high,margin_fall,Operating margin fell 4.3 points on the same quarter last year
+2026-06-30,COP,high,pretax_fall,Pre-tax margin fell 5.7 points on the same quarter last year
+2026-06-30,CVX,high,pretax_fall,Pre-tax margin fell 3.6 points on the same quarter last year
+2026-06-30,ETN,high,pretax_fall,Pre-tax margin fell 3.6 points on the same quarter last year
+2026-06-30,JNJ,high,pretax_fall,Pre-tax margin fell 37.4 points on the same quarter last year
+2026-06-30,ABT,medium,deep_drawdown,Share price is 33% below its 12-month high
+2026-06-30,ABT,medium,liquidity_fall,Current ratio fell by 0.39 in a year
+2026-06-30,ACN,medium,deep_drawdown,Share price is 59% below its 12-month high
+2026-06-30,ETN,medium,leverage_rise,Liabilities to equity rose by 0.67 in a year
+2026-06-30,HON,medium,leverage_rise,Liabilities to equity rose by 0.87 in a year
+2026-06-30,MSFT,medium,deep_drawdown,Share price is 31% below its 12-month high
+2026-07-31,ABT,high,margin_fall,Operating margin fell 5.0 points on the same quarter last year
+2026-07-31,COP,high,pretax_fall,Pre-tax margin fell 5.7 points on the same quarter last year
+2026-07-31,CVX,high,pretax_fall,Pre-tax margin fell 3.6 points on the same quarter last year
+2026-07-31,ETN,high,pretax_fall,Pre-tax margin fell 3.5 points on the same quarter last year
+2026-07-31,ABT,medium,liquidity_fall,Current ratio fell by 0.44 in a year
+2026-07-31,ACN,medium,deep_drawdown,Share price is 41% below its 12-month high
+2026-07-31,ETN,medium,leverage_rise,Liabilities to equity rose by 0.60 in a year
+2026-07-31,SHW,medium,leverage_rise,Liabilities to equity rose by 1.23 in a year
+2026-08-31,ABT,high,margin_fall,Operating margin fell 5.0 points on the same quarter last year
+2026-08-31,ETN,high,pretax_fall,Pre-tax margin fell 3.5 points on the same quarter last year
+2026-08-31,PFE,high,low_cover,Interest cover is 2.6 times over the last 12 months
+2026-08-31,PFE,high,net_loss,Net loss in the latest quarter (net margin -1.6%)
+2026-08-31,PFE,high,pretax_fall,Pre-tax margin fell 25.1 points on the same quarter last year
+2026-08-31,ABT,medium,liquidity_fall,Current ratio fell by 0.44 in a year
+2026-08-31,ACN,medium,deep_drawdown,Share price is 33% below its 12-month high
+2026-08-31,ETN,medium,leverage_rise,Liabilities to equity rose by 0.60 in a year
+2026-08-31,SHW,medium,leverage_rise,Liabilities to equity rose by 1.23 in a year
+2026-09-30,ABT,high,margin_fall,Operating margin fell 5.0 points on the same quarter last year
+2026-09-30,ETN,high,pretax_fall,Pre-tax margin fell 3.5 points on the same quarter last year
+2026-09-30,PFE,high,low_cover,Interest cover is 2.6 times over the last 12 months
+2026-09-30,PFE,high,net_loss,Net loss in the latest quarter (net margin -1.6%)
+2026-09-30,PFE,high,pretax_fall,Pre-tax margin fell 25.1 points on the same quarter last year
+2026-09-30,ABT,medium,liquidity_fall,Current ratio fell by 0.44 in a year
+2026-09-30,ACN,medium,deep_drawdown,Share price is 35% below its 12-month high
+2026-09-30,ETN,medium,leverage_rise,Liabilities to equity rose by 0.60 in a year
+2026-09-30,SHW,medium,leverage_rise,Liabilities to equity rose by 1.23 in a year
+2026-10-31,ABT,high,margin_fall,Operating margin fell 5.0 points on the same quarter last year
+2026-10-31,ETN,high,pretax_fall,Pre-tax margin fell 3.5 points on the same quarter last year
+2026-10-31,JNJ,high,pretax_fall,Pre-tax margin fell 31.1 points on the same quarter last year
+2026-10-31,LIN,high,margin_fall,Operating margin fell 4.6 points on the same quarter last year
+2026-10-31,PFE,high,low_cover,Interest cover is 2.6 times over the last 12 months
+2026-10-31,PFE,high,net_loss,Net loss in the latest quarter (net margin -1.6%)
+2026-10-31,PFE,high,pretax_fall,Pre-tax margin fell 25.1 points on the same quarter last year
+2026-10-31,ABT,medium,liquidity_fall,Current ratio fell by 0.44 in a year
+2026-10-31,CAT,medium,deep_drawdown,Share price is 41% below its 12-month high
+2026-10-31,ETN,medium,leverage_rise,Liabilities to equity rose by 0.60 in a year
+2026-10-31,HON,medium,liquidity_fall,Current ratio fell by 0.40 in a year
+2026-10-31,SHW,medium,leverage_rise,Liabilities to equity rose by 0.86 in a year
+2026-11-30,ABT,high,margin_fall,Operating margin fell 7.7 points on the same quarter last year
+2026-11-30,JNJ,high,pretax_fall,Pre-tax margin fell 31.1 points on the same quarter last year
+2026-11-30,LIN,high,margin_fall,Operating margin fell 4.6 points on the same quarter last year
+2026-11-30,PFE,high,low_cover,Interest cover is 2.6 times over the last 12 months
+2026-11-30,CAT,medium,deep_drawdown,Share price is 46% below its 12-month high
+2026-11-30,ETN,medium,deep_drawdown,Share price is 28% below its 12-month high
+2026-11-30,ETN,medium,leverage_rise,Liabilities to equity rose by 0.58 in a year
+2026-11-30,HON,medium,liquidity_fall,Current ratio fell by 0.40 in a year
+2026-11-30,NVDA,medium,deep_drawdown,Share price is 36% below its 12-month high
+2026-11-30,SHW,medium,leverage_rise,Liabilities to equity rose by 0.86 in a year

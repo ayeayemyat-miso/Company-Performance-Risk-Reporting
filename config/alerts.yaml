@@ -1,0 +1,12 @@
+# Rules that put a company on the review list. Thresholds are my own choices, not a market standard.
+# "show" changes how the number is written: abs = without the minus sign, points = percentage points.
+- {code: revenue_fall,    severity: high,   metric: revenue_growth_yoy,      op: "<", value: -0.05, show: abs,    text: "Revenue fell {v:.1%} on the same quarter last year"}
+- {code: margin_fall,     severity: high,   metric: operating_margin_change, op: "<", value: -0.03, show: points, text: "Operating margin fell {v:.1f} points on the same quarter last year"}
+- {code: pretax_fall,     severity: high,   metric: pretax_only_change,      op: "<", value: -0.03, show: points, text: "Pre-tax margin fell {v:.1f} points on the same quarter last year"}
+- {code: net_loss,        severity: high,   metric: net_margin,              op: "<", value: 0.0,                 text: "Net loss in the latest quarter (net margin {v:.1%})"}
+- {code: low_cover,       severity: high,   metric: interest_cover_ttm,      op: "<", value: 3.0,                 text: "Interest cover is {v:.1f} times over the last 12 months"}
+- {code: negative_cash,   severity: high,   metric: operating_cash_flow_ttm, op: "<", value: 0.0,                 text: "Operating cash flow was negative over the last 12 months"}
+- {code: liquidity_fall,  severity: medium, metric: current_ratio_change,    op: "<", value: -0.30, show: abs,    text: "Current ratio fell by {v:.2f} in a year"}
+- {code: leverage_rise,   severity: medium, metric: liabilities_to_equity_change, op: ">", value: 0.50,           text: "Liabilities to equity rose by {v:.2f} in a year"}
+- {code: deep_drawdown,   severity: medium, metric: drawdown_now,            op: "<", value: -0.25, show: abs,    text: "Share price is {v:.0%} below its 12-month high"}
+- {code: high_volatility, severity: medium, metric: volatility_ratio,        op: ">", value: 1.50,                text: "Volatility is {v:.1f} times its 3-year level"}

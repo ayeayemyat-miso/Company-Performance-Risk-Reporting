@@ -1,0 +1,481 @@
+report_month,ticker,score,score_year_ago,weight_used,strong_text,weak_text,missing_text
+2024-12-31,AAPL,65.92476954995446,73.92270404203536,80.0,a year of cash flow covers 111% of debt; operating income is 34% of assets,debt is 65% of debt plus equity; current assets are 0.87 times current liabilities,Interest cover: interest expense is not in the filing data
+2024-12-31,ABT,77.69648332727097,70.50766443923868,100.0,debt is 27% of debt plus equity; a year of cash flow covers 58% of debt; profit covers interest 12.6 times,,
+2024-12-31,ACN,91.68274700933526,93.43232340078416,100.0,debt is 15% of debt plus equity; a year of cash flow covers 187% of debt; profit is 17% of assets; profit covers interest 135.7 times,,
+2024-12-31,CAT,,,30.0,operating income is 15% of assets,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2024-12-31,COP,,,60.0,debt is 27% of debt plus equity; a year of cash flow covers 114% of debt,,Profitability: no reliable 12-month figure; Interest cover: no reliable 12-month figure
+2024-12-31,COST,82.8250566593355,82.19931928222819,100.0,debt is 19% of debt plus equity; a year of cash flow covers 170% of debt; operating income covers interest 56.5 times,current assets are 0.98 times current liabilities,
+2024-12-31,CVX,82.13713842703918,88.4534573419723,100.0,debt is 14% of debt plus equity; a year of cash flow covers 136% of debt; profit covers interest 49.4 times,current assets are 1.07 times current liabilities,
+2024-12-31,ETN,,,60.0,a year of cash flow covers 43% of debt,,Profitability: no reliable 12-month figure; Interest cover: interest is published only after taking off interest income
+2024-12-31,HON,43.37256424067622,51.60150412947525,100.0,,debt is 63% of debt plus equity; a year of cash flow covers 22% of debt,
+2024-12-31,JNJ,75.35847592994088,,100.0,a year of cash flow covers 70% of debt; profit covers interest 23.9 times,current assets are 1.03 times current liabilities,
+2024-12-31,KO,38.6399748625962,53.21467151133563,100.0,,debt is 62% of debt plus equity; a year of cash flow covers 12% of debt; current assets are 1.06 times current liabilities,
+2024-12-31,LIN,62.09503169578828,66.97400111026283,80.0,a year of cash flow covers 42% of debt,current assets are 0.96 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2024-12-31,MDT,51.89378040701484,54.62023242868976,100.0,current assets are 1.84 times current liabilities,profit is 7% of assets,
+2024-12-31,MSFT,94.07323922937694,92.58891397553649,100.0,debt is 14% of debt plus equity; a year of cash flow covers 271% of debt; profit is 22% of assets; profit covers interest 38.0 times,,
+2024-12-31,NVDA,99.50727820074655,95.50452630844057,100.0,debt is 11% of debt plus equity; a year of cash flow covers 697% of debt; profit is 76% of assets; profit covers interest 293.8 times; current assets are 4.10 times current liabilities,,
+2024-12-31,PFE,28.282350751617095,46.00128844225577,100.0,,a year of cash flow covers 17% of debt; profit is 3% of assets; profit covers interest 2.3 times; current assets are 1.00 times current liabilities,
+2024-12-31,PG,75.32488048679826,74.51409212653915,100.0,a year of cash flow covers 53% of debt; operating income covers interest 19.8 times,current assets are 0.75 times current liabilities,
+2024-12-31,SHW,46.848376499188,46.82432741854793,100.0,profit is 16% of assets,debt is 71% of debt plus equity; current assets are 0.83 times current liabilities,
+2024-12-31,TT,78.57359951539465,71.11655553543277,100.0,a year of cash flow covers 60% of debt; profit is 16% of assets; profit covers interest 14.2 times,,
+2024-12-31,WMT,71.0671411923085,66.01361057661593,100.0,a year of cash flow covers 98% of debt,current assets are 0.85 times current liabilities,
+2025-01-31,AAPL,69.0675006007843,70.25468207149977,80.0,a year of cash flow covers 112% of debt; operating income is 37% of assets,debt is 59% of debt plus equity; current assets are 0.92 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-01-31,ABT,77.69648332727097,70.50766443923868,100.0,debt is 27% of debt plus equity; a year of cash flow covers 58% of debt; profit covers interest 12.6 times,,
+2025-01-31,ACN,91.68274700933526,93.43232340078416,100.0,debt is 15% of debt plus equity; a year of cash flow covers 187% of debt; profit is 17% of assets; profit covers interest 135.7 times,,
+2025-01-31,CAT,,,30.0,operating income is 15% of assets,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-01-31,COP,,,60.0,debt is 27% of debt plus equity; a year of cash flow covers 114% of debt,,Profitability: no reliable 12-month figure; Interest cover: no reliable 12-month figure
+2025-01-31,COST,82.8250566593355,82.19931928222819,100.0,debt is 19% of debt plus equity; a year of cash flow covers 170% of debt; operating income covers interest 56.5 times,current assets are 0.98 times current liabilities,
+2025-01-31,CVX,82.13713842703918,88.4534573419723,100.0,debt is 14% of debt plus equity; a year of cash flow covers 136% of debt; profit covers interest 49.4 times,current assets are 1.07 times current liabilities,
+2025-01-31,ETN,,,60.0,a year of cash flow covers 43% of debt,,Profitability: no reliable 12-month figure; Interest cover: interest is published only after taking off interest income
+2025-01-31,HON,43.37256424067622,51.60150412947525,100.0,,debt is 63% of debt plus equity; a year of cash flow covers 22% of debt,
+2025-01-31,JNJ,75.35847592994088,,100.0,a year of cash flow covers 70% of debt; profit covers interest 23.9 times,current assets are 1.03 times current liabilities,
+2025-01-31,KO,38.6399748625962,53.21467151133563,100.0,,debt is 62% of debt plus equity; a year of cash flow covers 12% of debt; current assets are 1.06 times current liabilities,
+2025-01-31,LIN,62.09503169578828,66.97400111026283,80.0,a year of cash flow covers 42% of debt,current assets are 0.96 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-01-31,MDT,51.89378040701484,54.62023242868976,100.0,current assets are 1.84 times current liabilities,profit is 7% of assets,
+2025-01-31,MSFT,94.62396812396142,89.8753236964785,100.0,debt is 13% of debt plus equity; a year of cash flow covers 279% of debt; profit is 22% of assets; profit covers interest 43.4 times,,
+2025-01-31,NVDA,99.50727820074655,95.50452630844057,100.0,debt is 11% of debt plus equity; a year of cash flow covers 697% of debt; profit is 76% of assets; profit covers interest 293.8 times; current assets are 4.10 times current liabilities,,
+2025-01-31,PFE,28.282350751617095,46.00128844225577,100.0,,a year of cash flow covers 17% of debt; profit is 3% of assets; profit covers interest 2.3 times; current assets are 1.00 times current liabilities,
+2025-01-31,PG,77.1256035594,75.3544153784334,100.0,a year of cash flow covers 55% of debt; operating income is 16% of assets; operating income covers interest 21.4 times,current assets are 0.76 times current liabilities,
+2025-01-31,SHW,46.848376499188,46.82432741854793,100.0,profit is 16% of assets,debt is 71% of debt plus equity; current assets are 0.83 times current liabilities,
+2025-01-31,TT,78.57359951539465,71.11655553543277,100.0,a year of cash flow covers 60% of debt; profit is 16% of assets; profit covers interest 14.2 times,,
+2025-01-31,WMT,71.0671411923085,66.01361057661593,100.0,a year of cash flow covers 98% of debt,current assets are 0.85 times current liabilities,
+2025-02-28,AAPL,69.0675006007843,70.25468207149977,80.0,a year of cash flow covers 112% of debt; operating income is 37% of assets,debt is 59% of debt plus equity; current assets are 0.92 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-02-28,ABT,80.46774369051423,75.97947099722825,100.0,debt is 23% of debt plus equity; a year of cash flow covers 61% of debt; profit covers interest 13.5 times; current assets are 1.67 times current liabilities,,
+2025-02-28,ACN,91.68274700933526,93.43232340078416,100.0,debt is 15% of debt plus equity; a year of cash flow covers 187% of debt; profit is 17% of assets; profit covers interest 135.7 times,,
+2025-02-28,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-02-28,COP,80.867364711733,87.66549675595066,100.0,debt is 27% of debt plus equity; a year of cash flow covers 83% of debt; profit covers interest 18.5 times,,
+2025-02-28,COST,82.8250566593355,82.19931928222819,100.0,debt is 19% of debt plus equity; a year of cash flow covers 170% of debt; operating income covers interest 56.5 times,current assets are 0.98 times current liabilities,
+2025-02-28,CVX,83.31576042818118,86.1530606989798,100.0,debt is 14% of debt plus equity; a year of cash flow covers 128% of debt; profit covers interest 47.3 times,current assets are 1.06 times current liabilities,
+2025-02-28,ETN,73.95976888128712,,80.0,a year of cash flow covers 47% of debt,,Interest cover: interest is published only after taking off interest income
+2025-02-28,HON,40.741956134435995,51.87327472247247,100.0,,debt is 62% of debt plus equity; a year of cash flow covers 20% of debt,
+2025-02-28,JNJ,75.2231236692787,76.70316373677814,100.0,a year of cash flow covers 66% of debt; profit covers interest 23.1 times,,
+2025-02-28,KO,41.33738677334733,50.67485523861777,100.0,,debt is 63% of debt plus equity; a year of cash flow covers 15% of debt; current assets are 1.03 times current liabilities,
+2025-02-28,LIN,63.71981842974342,66.22709172394082,80.0,a year of cash flow covers 44% of debt,current assets are 0.89 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-02-28,MDT,54.39752186556452,56.5083891206489,100.0,current assets are 1.90 times current liabilities,profit is 7% of assets,
+2025-02-28,MSFT,94.62396812396142,89.8753236964785,100.0,debt is 13% of debt plus equity; a year of cash flow covers 279% of debt; profit is 22% of assets; profit covers interest 43.4 times,,
+2025-02-28,NVDA,100.0,96.99010870125187,100.0,debt is 10% of debt plus equity; a year of cash flow covers 757% of debt; profit is 76% of assets; profit covers interest 341.2 times; current assets are 4.44 times current liabilities,,
+2025-02-28,PFE,35.15080535148535,21.425395709654072,100.0,,a year of cash flow covers 20% of debt; profit is 5% of assets; profit covers interest 3.6 times,
+2025-02-28,PG,77.1256035594,75.3544153784334,100.0,a year of cash flow covers 55% of debt; operating income is 16% of assets; operating income covers interest 21.4 times,current assets are 0.76 times current liabilities,
+2025-02-28,SHW,48.356493596156895,47.94432042986267,100.0,profit is 16% of assets,debt is 71% of debt plus equity; current assets are 0.79 times current liabilities,
+2025-02-28,TT,81.0994615150948,73.41800196284917,100.0,a year of cash flow covers 66% of debt; profit is 17% of assets; profit covers interest 14.6 times,,
+2025-02-28,WMT,71.0671411923085,66.01361057661593,100.0,a year of cash flow covers 98% of debt,current assets are 0.85 times current liabilities,
+2025-03-31,AAPL,69.0675006007843,70.25468207149977,80.0,a year of cash flow covers 112% of debt; operating income is 37% of assets,debt is 59% of debt plus equity; current assets are 0.92 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-03-31,ABT,80.46774369051423,75.97947099722825,100.0,debt is 23% of debt plus equity; a year of cash flow covers 61% of debt; profit covers interest 13.5 times; current assets are 1.67 times current liabilities,,
+2025-03-31,ACN,92.17906511090119,93.30196235235675,100.0,debt is 15% of debt plus equity; a year of cash flow covers 202% of debt; profit is 17% of assets; profit covers interest 80.4 times,,
+2025-03-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-03-31,COP,80.867364711733,87.66549675595066,100.0,debt is 27% of debt plus equity; a year of cash flow covers 83% of debt; profit covers interest 18.5 times,,
+2025-03-31,COST,83.55222110601606,81.40735520128263,100.0,debt is 19% of debt plus equity; a year of cash flow covers 204% of debt; operating income covers interest 59.8 times,current assets are 1.00 times current liabilities,
+2025-03-31,CVX,83.31576042818118,86.1530606989798,100.0,debt is 14% of debt plus equity; a year of cash flow covers 128% of debt; profit covers interest 47.3 times,current assets are 1.06 times current liabilities,
+2025-03-31,ETN,73.95976888128712,,80.0,a year of cash flow covers 47% of debt,,Interest cover: interest is published only after taking off interest income
+2025-03-31,HON,40.741956134435995,51.87327472247247,100.0,,debt is 62% of debt plus equity; a year of cash flow covers 20% of debt,
+2025-03-31,JNJ,75.2231236692787,76.70316373677814,100.0,a year of cash flow covers 66% of debt; profit covers interest 23.1 times,,
+2025-03-31,KO,41.33738677334733,50.67485523861777,100.0,,debt is 63% of debt plus equity; a year of cash flow covers 15% of debt; current assets are 1.03 times current liabilities,
+2025-03-31,LIN,63.71981842974342,66.22709172394082,80.0,a year of cash flow covers 44% of debt,current assets are 0.89 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-03-31,MDT,54.39752186556452,56.5083891206489,100.0,current assets are 1.90 times current liabilities,profit is 7% of assets,
+2025-03-31,MSFT,94.62396812396142,89.8753236964785,100.0,debt is 13% of debt plus equity; a year of cash flow covers 279% of debt; profit is 22% of assets; profit covers interest 43.4 times,,
+2025-03-31,NVDA,100.0,96.99010870125187,100.0,debt is 10% of debt plus equity; a year of cash flow covers 757% of debt; profit is 76% of assets; profit covers interest 341.2 times; current assets are 4.44 times current liabilities,,
+2025-03-31,PFE,35.15080535148535,21.425395709654072,100.0,,a year of cash flow covers 20% of debt; profit is 5% of assets; profit covers interest 3.6 times,
+2025-03-31,PG,77.1256035594,75.3544153784334,100.0,a year of cash flow covers 55% of debt; operating income is 16% of assets; operating income covers interest 21.4 times,current assets are 0.76 times current liabilities,
+2025-03-31,SHW,48.356493596156895,47.94432042986267,100.0,profit is 16% of assets,debt is 71% of debt plus equity; current assets are 0.79 times current liabilities,
+2025-03-31,TT,81.0994615150948,73.41800196284917,100.0,a year of cash flow covers 66% of debt; profit is 17% of assets; profit covers interest 14.6 times,,
+2025-03-31,WMT,70.8860039121674,66.49216264237417,100.0,a year of cash flow covers 93% of debt,current assets are 0.82 times current liabilities,
+2025-04-30,AAPL,69.0675006007843,70.25468207149977,80.0,a year of cash flow covers 112% of debt; operating income is 37% of assets,debt is 59% of debt plus equity; current assets are 0.92 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-04-30,ABT,83.36040353351282,75.42098830556347,100.0,debt is 21% of debt plus equity; a year of cash flow covers 68% of debt; profit covers interest 14.4 times; current assets are 1.78 times current liabilities,,
+2025-04-30,ACN,92.17906511090119,93.30196235235675,100.0,debt is 15% of debt plus equity; a year of cash flow covers 202% of debt; profit is 17% of assets; profit covers interest 80.4 times,,
+2025-04-30,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-04-30,COP,80.867364711733,87.66549675595066,100.0,debt is 27% of debt plus equity; a year of cash flow covers 83% of debt; profit covers interest 18.5 times,,
+2025-04-30,COST,83.55222110601606,81.40735520128263,100.0,debt is 19% of debt plus equity; a year of cash flow covers 204% of debt; operating income covers interest 59.8 times,current assets are 1.00 times current liabilities,
+2025-04-30,CVX,83.31576042818118,86.1530606989798,100.0,debt is 14% of debt plus equity; a year of cash flow covers 128% of debt; profit covers interest 47.3 times,current assets are 1.06 times current liabilities,
+2025-04-30,ETN,73.95976888128712,,80.0,a year of cash flow covers 47% of debt,,Interest cover: interest is published only after taking off interest income
+2025-04-30,HON,38.60800346462549,51.67324494359592,100.0,,debt is 65% of debt plus equity; a year of cash flow covers 19% of debt,
+2025-04-30,JNJ,77.02963147730195,,100.0,a year of cash flow covers 47% of debt; profit covers interest 34.1 times,,
+2025-04-30,KO,41.33738677334733,50.67485523861777,100.0,,debt is 63% of debt plus equity; a year of cash flow covers 15% of debt; current assets are 1.03 times current liabilities,
+2025-04-30,LIN,63.71981842974342,66.22709172394082,80.0,a year of cash flow covers 44% of debt,current assets are 0.89 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-04-30,MDT,54.39752186556452,56.5083891206489,100.0,current assets are 1.90 times current liabilities,profit is 7% of assets,
+2025-04-30,MSFT,95.18362467085119,91.18049019901412,100.0,debt is 12% of debt plus equity; a year of cash flow covers 305% of debt; profit is 21% of assets; profit covers interest 48.9 times,,
+2025-04-30,NVDA,100.0,96.99010870125187,100.0,debt is 10% of debt plus equity; a year of cash flow covers 757% of debt; profit is 76% of assets; profit covers interest 341.2 times; current assets are 4.44 times current liabilities,,
+2025-04-30,PFE,35.15080535148535,21.425395709654072,100.0,,a year of cash flow covers 20% of debt; profit is 5% of assets; profit covers interest 3.6 times,
+2025-04-30,PG,77.1754506077304,76.72923968705913,100.0,a year of cash flow covers 54% of debt; operating income is 16% of assets; operating income covers interest 21.8 times,current assets are 0.71 times current liabilities,
+2025-04-30,SHW,45.6360889929884,44.23308554805892,100.0,profit is 16% of assets,debt is 72% of debt plus equity; current assets are 0.77 times current liabilities,
+2025-04-30,TT,81.93651106056728,74.88529055908305,100.0,a year of cash flow covers 68% of debt; profit is 18% of assets; profit covers interest 15.4 times,current assets are 1.09 times current liabilities,
+2025-04-30,WMT,70.8860039121674,66.49216264237417,100.0,a year of cash flow covers 93% of debt,current assets are 0.82 times current liabilities,
+2025-05-31,AAPL,68.06982800852555,70.32372173922793,80.0,a year of cash flow covers 112% of debt; operating income is 38% of assets,debt is 60% of debt plus equity; current assets are 0.82 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-05-31,ABT,83.36040353351282,75.42098830556347,100.0,debt is 21% of debt plus equity; a year of cash flow covers 68% of debt; profit covers interest 14.4 times; current assets are 1.78 times current liabilities,,
+2025-05-31,ACN,92.17906511090119,93.30196235235675,100.0,debt is 15% of debt plus equity; a year of cash flow covers 202% of debt; profit is 17% of assets; profit covers interest 80.4 times,,
+2025-05-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-05-31,COP,81.31504946378038,,100.0,debt is 27% of debt plus equity; a year of cash flow covers 89% of debt; profit covers interest 19.3 times,,
+2025-05-31,COST,83.55222110601606,81.40735520128263,100.0,debt is 19% of debt plus equity; a year of cash flow covers 204% of debt; operating income covers interest 59.8 times,current assets are 1.00 times current liabilities,
+2025-05-31,CVX,81.62810729983661,85.06322132661097,100.0,debt is 17% of debt plus equity; a year of cash flow covers 101% of debt; profit covers interest 37.6 times,current assets are 1.08 times current liabilities,
+2025-05-31,ETN,66.95804915696992,,80.0,a year of cash flow covers 41% of debt,,Interest cover: interest is published only after taking off interest income
+2025-05-31,HON,38.60800346462549,51.67324494359592,100.0,,debt is 65% of debt plus equity; a year of cash flow covers 19% of debt,
+2025-05-31,JNJ,77.02963147730195,,100.0,a year of cash flow covers 47% of debt; profit covers interest 34.1 times,,
+2025-05-31,KO,35.84368044639698,49.720912761139886,100.0,,debt is 64% of debt plus equity; a year of cash flow covers 2% of debt; current assets are 1.10 times current liabilities,
+2025-05-31,LIN,60.523300048770196,65.37306818860188,80.0,a year of cash flow covers 40% of debt,current assets are 0.94 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-05-31,MDT,54.39752186556452,56.5083891206489,100.0,current assets are 1.90 times current liabilities,profit is 7% of assets,
+2025-05-31,MSFT,95.18362467085119,91.18049019901412,100.0,debt is 12% of debt plus equity; a year of cash flow covers 305% of debt; profit is 21% of assets; profit covers interest 48.9 times,,
+2025-05-31,NVDA,,97.67892340107387,50.0,profit is 71% of assets; profit covers interest 361.4 times; current assets are 3.39 times current liabilities,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data
+2025-05-31,PFE,37.381358990541464,21.37704492399437,100.0,,a year of cash flow covers 23% of debt; profit is 5% of assets; profit covers interest 3.5 times,
+2025-05-31,PG,77.1754506077304,76.72923968705913,100.0,a year of cash flow covers 54% of debt; operating income is 16% of assets; operating income covers interest 21.8 times,current assets are 0.71 times current liabilities,
+2025-05-31,SHW,45.6360889929884,44.23308554805892,100.0,profit is 16% of assets,debt is 72% of debt plus equity; current assets are 0.77 times current liabilities,
+2025-05-31,TT,81.93651106056728,74.88529055908305,100.0,a year of cash flow covers 68% of debt; profit is 18% of assets; profit covers interest 15.4 times,current assets are 1.09 times current liabilities,
+2025-05-31,WMT,70.8860039121674,66.49216264237417,100.0,a year of cash flow covers 93% of debt,current assets are 0.82 times current liabilities,
+2025-06-30,AAPL,68.06982800852555,70.32372173922793,80.0,a year of cash flow covers 112% of debt; operating income is 38% of assets,debt is 60% of debt plus equity; current assets are 0.82 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-06-30,ABT,83.36040353351282,75.42098830556347,100.0,debt is 21% of debt plus equity; a year of cash flow covers 68% of debt; profit covers interest 14.4 times; current assets are 1.78 times current liabilities,,
+2025-06-30,ACN,91.87118147568609,91.70728304998032,100.0,debt is 14% of debt plus equity; a year of cash flow covers 213% of debt; profit is 17% of assets; profit covers interest 57.9 times,,
+2025-06-30,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-06-30,COP,81.31504946378038,,100.0,debt is 27% of debt plus equity; a year of cash flow covers 89% of debt; profit covers interest 19.3 times,,
+2025-06-30,COST,83.98970756699647,82.28907528871586,100.0,debt is 18% of debt plus equity; a year of cash flow covers 211% of debt; operating income covers interest 64.2 times,current assets are 1.02 times current liabilities,
+2025-06-30,CVX,81.62810729983661,85.06322132661097,100.0,debt is 17% of debt plus equity; a year of cash flow covers 101% of debt; profit covers interest 37.6 times,current assets are 1.08 times current liabilities,
+2025-06-30,ETN,66.95804915696992,,80.0,a year of cash flow covers 41% of debt,,Interest cover: interest is published only after taking off interest income
+2025-06-30,HON,38.60800346462549,51.67324494359592,100.0,,debt is 65% of debt plus equity; a year of cash flow covers 19% of debt,
+2025-06-30,JNJ,77.02963147730195,,100.0,a year of cash flow covers 47% of debt; profit covers interest 34.1 times,,
+2025-06-30,KO,35.84368044639698,49.720912761139886,100.0,,debt is 64% of debt plus equity; a year of cash flow covers 2% of debt; current assets are 1.10 times current liabilities,
+2025-06-30,LIN,60.523300048770196,65.37306818860188,80.0,a year of cash flow covers 40% of debt,current assets are 0.94 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-06-30,MDT,53.20773332607087,54.80055328281603,100.0,current assets are 1.85 times current liabilities,profit is 7% of assets,
+2025-06-30,MSFT,95.18362467085119,91.18049019901412,100.0,debt is 12% of debt plus equity; a year of cash flow covers 305% of debt; profit is 21% of assets; profit covers interest 48.9 times,,
+2025-06-30,NVDA,,97.67892340107387,50.0,profit is 71% of assets; profit covers interest 361.4 times; current assets are 3.39 times current liabilities,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data
+2025-06-30,PFE,37.381358990541464,21.37704492399437,100.0,,a year of cash flow covers 23% of debt; profit is 5% of assets; profit covers interest 3.5 times,
+2025-06-30,PG,77.1754506077304,76.72923968705913,100.0,a year of cash flow covers 54% of debt; operating income is 16% of assets; operating income covers interest 21.8 times,current assets are 0.71 times current liabilities,
+2025-06-30,SHW,45.6360889929884,44.23308554805892,100.0,profit is 16% of assets,debt is 72% of debt plus equity; current assets are 0.77 times current liabilities,
+2025-06-30,TT,81.93651106056728,74.88529055908305,100.0,a year of cash flow covers 68% of debt; profit is 18% of assets; profit covers interest 15.4 times,current assets are 1.09 times current liabilities,
+2025-06-30,WMT,68.0949741734642,69.37779413642856,100.0,a year of cash flow covers 81% of debt,current assets are 0.78 times current liabilities,
+2025-07-31,AAPL,68.06982800852555,70.32372173922793,80.0,a year of cash flow covers 112% of debt; operating income is 38% of assets,debt is 60% of debt plus equity; current assets are 0.82 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-07-31,ABT,84.94206592098077,76.82612058214323,100.0,debt is 21% of debt plus equity; a year of cash flow covers 67% of debt; profit covers interest 15.9 times; current assets are 1.82 times current liabilities,,
+2025-07-31,ACN,91.87118147568609,91.70728304998032,100.0,debt is 14% of debt plus equity; a year of cash flow covers 213% of debt; profit is 17% of assets; profit covers interest 57.9 times,,
+2025-07-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-07-31,COP,81.31504946378038,,100.0,debt is 27% of debt plus equity; a year of cash flow covers 89% of debt; profit covers interest 19.3 times,,
+2025-07-31,COST,83.98970756699647,82.28907528871586,100.0,debt is 18% of debt plus equity; a year of cash flow covers 211% of debt; operating income covers interest 64.2 times,current assets are 1.02 times current liabilities,
+2025-07-31,CVX,81.62810729983661,85.06322132661097,100.0,debt is 17% of debt plus equity; a year of cash flow covers 101% of debt; profit covers interest 37.6 times,current assets are 1.08 times current liabilities,
+2025-07-31,ETN,66.95804915696992,,80.0,a year of cash flow covers 41% of debt,,Interest cover: interest is published only after taking off interest income
+2025-07-31,HON,35.04913163965708,45.36662888244074,100.0,,debt is 69% of debt plus equity; a year of cash flow covers 17% of debt,
+2025-07-31,JNJ,74.91752219005105,,100.0,a year of cash flow covers 45% of debt; profit covers interest 33.5 times,current assets are 1.01 times current liabilities,
+2025-07-31,KO,39.904751535806334,47.74233156589026,100.0,profit is 16% of assets,debt is 62% of debt plus equity; a year of cash flow covers 3% of debt,
+2025-07-31,LIN,60.523300048770196,65.37306818860188,80.0,a year of cash flow covers 40% of debt,current assets are 0.94 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-07-31,MDT,53.20773332607087,54.80055328281603,100.0,current assets are 1.85 times current liabilities,profit is 7% of assets,
+2025-07-31,MSFT,95.2750716308584,92.97744392417918,100.0,debt is 11% of debt plus equity; a year of cash flow covers 316% of debt; profit is 20% of assets; profit covers interest 52.8 times,,
+2025-07-31,NVDA,,97.67892340107387,50.0,profit is 71% of assets; profit covers interest 361.4 times; current assets are 3.39 times current liabilities,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data
+2025-07-31,PFE,37.381358990541464,21.37704492399437,100.0,,a year of cash flow covers 23% of debt; profit is 5% of assets; profit covers interest 3.5 times,
+2025-07-31,PG,77.1754506077304,76.72923968705913,100.0,a year of cash flow covers 54% of debt; operating income is 16% of assets; operating income covers interest 21.8 times,current assets are 0.71 times current liabilities,
+2025-07-31,SHW,44.06793935673609,46.86846107334068,100.0,,debt is 71% of debt plus equity; current assets are 0.78 times current liabilities,
+2025-07-31,TT,82.49598621293255,76.49482796997414,100.0,a year of cash flow covers 70% of debt; profit is 18% of assets; profit covers interest 16.0 times,,
+2025-07-31,WMT,68.0949741734642,69.37779413642856,100.0,a year of cash flow covers 81% of debt,current assets are 0.78 times current liabilities,
+2025-08-31,AAPL,67.93040344991417,68.82139638269692,80.0,a year of cash flow covers 107% of debt; operating income is 39% of assets,debt is 61% of debt plus equity; current assets are 0.87 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-08-31,ABT,84.94206592098077,76.82612058214323,100.0,debt is 21% of debt plus equity; a year of cash flow covers 67% of debt; profit covers interest 15.9 times; current assets are 1.82 times current liabilities,,
+2025-08-31,ACN,91.87118147568609,91.70728304998032,100.0,debt is 14% of debt plus equity; a year of cash flow covers 213% of debt; profit is 17% of assets; profit covers interest 57.9 times,,
+2025-08-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-08-31,COP,81.09688323176846,,100.0,debt is 26% of debt plus equity; a year of cash flow covers 84% of debt; profit covers interest 17.8 times,,
+2025-08-31,COST,83.98970756699647,82.28907528871586,100.0,debt is 18% of debt plus equity; a year of cash flow covers 211% of debt; operating income covers interest 64.2 times,current assets are 1.02 times current liabilities,
+2025-08-31,CVX,80.144310602046,84.04653952910684,100.0,debt is 17% of debt plus equity; a year of cash flow covers 109% of debt; profit covers interest 27.2 times,current assets are 1.00 times current liabilities,
+2025-08-31,ETN,62.647749443319604,,80.0,,,Interest cover: interest is published only after taking off interest income
+2025-08-31,HON,35.04913163965708,45.36662888244074,100.0,,debt is 69% of debt plus equity; a year of cash flow covers 17% of debt,
+2025-08-31,JNJ,74.91752219005105,,100.0,a year of cash flow covers 45% of debt; profit covers interest 33.5 times,current assets are 1.01 times current liabilities,
+2025-08-31,KO,39.904751535806334,47.74233156589026,100.0,profit is 16% of assets,debt is 62% of debt plus equity; a year of cash flow covers 3% of debt,
+2025-08-31,LIN,58.002994446883505,62.75824540979022,80.0,,current assets are 0.93 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-08-31,MDT,54.351567069414315,52.250826598806164,100.0,current assets are 2.01 times current liabilities,profit is 7% of assets,
+2025-08-31,MSFT,95.2750716308584,92.97744392417918,100.0,debt is 11% of debt plus equity; a year of cash flow covers 316% of debt; profit is 20% of assets; profit covers interest 52.8 times,,
+2025-08-31,NVDA,,99.03543872741388,50.0,profit is 72% of assets; profit covers interest 410.1 times; current assets are 4.21 times current liabilities,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data
+2025-08-31,PFE,41.00210119413906,18.86273658567115,100.0,,profit is 6% of assets; profit covers interest 4.7 times,
+2025-08-31,PG,77.56106092901327,77.25991332585797,100.0,a year of cash flow covers 52% of debt; profit is 17% of assets; profit covers interest 23.2 times,current assets are 0.70 times current liabilities,
+2025-08-31,SHW,44.06793935673609,46.86846107334068,100.0,,debt is 71% of debt plus equity; current assets are 0.78 times current liabilities,
+2025-08-31,TT,82.49598621293255,76.49482796997414,100.0,a year of cash flow covers 70% of debt; profit is 18% of assets; profit covers interest 16.0 times,,
+2025-08-31,WMT,71.21653391910125,65.80371786354046,100.0,a year of cash flow covers 88% of debt; profit covers interest 11.7 times,current assets are 0.79 times current liabilities,
+2025-09-30,AAPL,67.93040344991417,68.82139638269692,80.0,a year of cash flow covers 107% of debt; operating income is 39% of assets,debt is 61% of debt plus equity; current assets are 0.87 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-09-30,ABT,84.94206592098077,76.82612058214323,100.0,debt is 21% of debt plus equity; a year of cash flow covers 67% of debt; profit covers interest 15.9 times; current assets are 1.82 times current liabilities,,
+2025-09-30,ACN,91.87118147568609,91.70728304998032,100.0,debt is 14% of debt plus equity; a year of cash flow covers 213% of debt; profit is 17% of assets; profit covers interest 57.9 times,,
+2025-09-30,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-09-30,COP,81.09688323176846,,100.0,debt is 26% of debt plus equity; a year of cash flow covers 84% of debt; profit covers interest 17.8 times,,
+2025-09-30,COST,83.98970756699647,82.28907528871586,100.0,debt is 18% of debt plus equity; a year of cash flow covers 211% of debt; operating income covers interest 64.2 times,current assets are 1.02 times current liabilities,
+2025-09-30,CVX,80.144310602046,84.04653952910684,100.0,debt is 17% of debt plus equity; a year of cash flow covers 109% of debt; profit covers interest 27.2 times,current assets are 1.00 times current liabilities,
+2025-09-30,ETN,62.647749443319604,,80.0,,,Interest cover: interest is published only after taking off interest income
+2025-09-30,HON,35.04913163965708,45.36662888244074,100.0,,debt is 69% of debt plus equity; a year of cash flow covers 17% of debt,
+2025-09-30,JNJ,74.91752219005105,,100.0,a year of cash flow covers 45% of debt; profit covers interest 33.5 times,current assets are 1.01 times current liabilities,
+2025-09-30,KO,39.904751535806334,47.74233156589026,100.0,profit is 16% of assets,debt is 62% of debt plus equity; a year of cash flow covers 3% of debt,
+2025-09-30,LIN,58.002994446883505,62.75824540979022,80.0,,current assets are 0.93 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-09-30,MDT,54.351567069414315,52.250826598806164,100.0,current assets are 2.01 times current liabilities,profit is 7% of assets,
+2025-09-30,MSFT,95.2750716308584,92.97744392417918,100.0,debt is 11% of debt plus equity; a year of cash flow covers 316% of debt; profit is 20% of assets; profit covers interest 52.8 times,,
+2025-09-30,NVDA,,99.03543872741388,50.0,profit is 72% of assets; profit covers interest 410.1 times; current assets are 4.21 times current liabilities,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data
+2025-09-30,PFE,41.00210119413906,18.86273658567115,100.0,,profit is 6% of assets; profit covers interest 4.7 times,
+2025-09-30,PG,77.56106092901327,77.25991332585797,100.0,a year of cash flow covers 52% of debt; profit is 17% of assets; profit covers interest 23.2 times,current assets are 0.70 times current liabilities,
+2025-09-30,SHW,44.06793935673609,46.86846107334068,100.0,,debt is 71% of debt plus equity; current assets are 0.78 times current liabilities,
+2025-09-30,TT,82.49598621293255,76.49482796997414,100.0,a year of cash flow covers 70% of debt; profit is 18% of assets; profit covers interest 16.0 times,,
+2025-09-30,WMT,71.21653391910125,65.80371786354046,100.0,a year of cash flow covers 88% of debt; profit covers interest 11.7 times,current assets are 0.79 times current liabilities,
+2025-10-31,AAPL,69.69308494877984,65.92476954995446,80.0,a year of cash flow covers 113% of debt; operating income is 37% of assets,debt is 57% of debt plus equity; current assets are 0.89 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-10-31,ABT,84.66753648109963,77.69648332727097,100.0,debt is 20% of debt plus equity; a year of cash flow covers 70% of debt; profit covers interest 17.0 times; current assets are 1.70 times current liabilities,,
+2025-10-31,ACN,90.84173002243664,91.44098689810326,100.0,debt is 14% of debt plus equity; a year of cash flow covers 223% of debt; profit is 16% of assets; profit covers interest 45.9 times,,
+2025-10-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-10-31,COP,81.09688323176846,,100.0,debt is 26% of debt plus equity; a year of cash flow covers 84% of debt; profit covers interest 17.8 times,,
+2025-10-31,COST,85.45010423914181,83.73114025943835,100.0,debt is 17% of debt plus equity; a year of cash flow covers 230% of debt; profit covers interest 71.2 times,current assets are 1.03 times current liabilities,
+2025-10-31,CVX,80.144310602046,84.04653952910684,100.0,debt is 17% of debt plus equity; a year of cash flow covers 109% of debt; profit covers interest 27.2 times,current assets are 1.00 times current liabilities,
+2025-10-31,ETN,62.647749443319604,,80.0,,,Interest cover: interest is published only after taking off interest income
+2025-10-31,HON,37.970837238134365,43.37256424067622,100.0,,debt is 68% of debt plus equity; a year of cash flow covers 20% of debt,
+2025-10-31,JNJ,81.11992865601148,75.35847592994088,100.0,a year of cash flow covers 53% of debt; profit is 17% of assets; profit covers interest 36.2 times,current assets are 1.07 times current liabilities,
+2025-10-31,KO,48.634849098088374,38.6399748625962,100.0,profit is 16% of assets,debt is 59% of debt plus equity; a year of cash flow covers 16% of debt,
+2025-10-31,LIN,58.185860875662264,62.09503169578828,80.0,a year of cash flow covers 39% of debt,current assets are 0.82 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-10-31,MDT,54.351567069414315,52.250826598806164,100.0,current assets are 2.01 times current liabilities,profit is 7% of assets,
+2025-10-31,MSFT,95.77677686324641,94.07323922937694,100.0,debt is 11% of debt plus equity; a year of cash flow covers 340% of debt; profit is 20% of assets; profit covers interest 52.0 times,,
+2025-10-31,NVDA,,99.03543872741388,50.0,profit is 72% of assets; profit covers interest 410.1 times; current assets are 4.21 times current liabilities,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data
+2025-10-31,PFE,41.00210119413906,18.86273658567115,100.0,,profit is 6% of assets; profit covers interest 4.7 times,
+2025-10-31,PG,76.72560357348144,75.32488048679826,100.0,a year of cash flow covers 53% of debt; operating income is 16% of assets; operating income covers interest 23.7 times,current assets are 0.71 times current liabilities,
+2025-10-31,SHW,43.2939513441607,46.848376499188,100.0,,debt is 72% of debt plus equity; current assets are 0.82 times current liabilities,
+2025-10-31,TT,83.88736878041766,78.57359951539465,100.0,a year of cash flow covers 64% of debt; profit is 18% of assets; profit covers interest 17.0 times,,
+2025-10-31,WMT,71.21653391910125,65.80371786354046,100.0,a year of cash flow covers 88% of debt; profit covers interest 11.7 times,current assets are 0.79 times current liabilities,
+2025-11-30,AAPL,69.69308494877984,65.92476954995446,80.0,a year of cash flow covers 113% of debt; operating income is 37% of assets,debt is 57% of debt plus equity; current assets are 0.89 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-11-30,ABT,84.66753648109963,77.69648332727097,100.0,debt is 20% of debt plus equity; a year of cash flow covers 70% of debt; profit covers interest 17.0 times; current assets are 1.70 times current liabilities,,
+2025-11-30,ACN,90.84173002243664,91.44098689810326,100.0,debt is 14% of debt plus equity; a year of cash flow covers 223% of debt; profit is 16% of assets; profit covers interest 45.9 times,,
+2025-11-30,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-11-30,COP,81.19016804447264,,100.0,debt is 27% of debt plus equity; a year of cash flow covers 85% of debt; profit covers interest 16.7 times,,
+2025-11-30,COST,85.45010423914181,83.73114025943835,100.0,debt is 17% of debt plus equity; a year of cash flow covers 230% of debt; profit covers interest 71.2 times,current assets are 1.03 times current liabilities,
+2025-11-30,CVX,78.4790536092772,82.13713842703918,100.0,debt is 18% of debt plus equity; a year of cash flow covers 77% of debt; profit covers interest 21.1 times,profit is 7% of assets,
+2025-11-30,ETN,64.82565652550684,,80.0,,,Interest cover: interest is published only after taking off interest income
+2025-11-30,HON,37.970837238134365,43.37256424067622,100.0,,debt is 68% of debt plus equity; a year of cash flow covers 20% of debt,
+2025-11-30,JNJ,81.11992865601148,75.35847592994088,100.0,a year of cash flow covers 53% of debt; profit is 17% of assets; profit covers interest 36.2 times,current assets are 1.07 times current liabilities,
+2025-11-30,KO,48.634849098088374,38.6399748625962,100.0,profit is 16% of assets,debt is 59% of debt plus equity; a year of cash flow covers 16% of debt,
+2025-11-30,LIN,58.185860875662264,62.09503169578828,80.0,a year of cash flow covers 39% of debt,current assets are 0.82 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-11-30,MDT,54.52471711986544,51.89378040701484,100.0,current assets are 2.42 times current liabilities,profit is 7% of assets,
+2025-11-30,MSFT,95.77677686324641,94.07323922937694,100.0,debt is 11% of debt plus equity; a year of cash flow covers 340% of debt; profit is 20% of assets; profit covers interest 52.0 times,,
+2025-11-30,NVDA,100.0,99.50727820074655,100.0,debt is 7% of debt plus equity; a year of cash flow covers 982% of debt; profit is 72% of assets; profit covers interest 471.7 times; current assets are 4.47 times current liabilities,,
+2025-11-30,PFE,39.06562946271257,28.282350751617095,100.0,,a year of cash flow covers 21% of debt; profit is 6% of assets; profit covers interest 4.4 times,
+2025-11-30,PG,76.72560357348144,75.32488048679826,100.0,a year of cash flow covers 53% of debt; operating income is 16% of assets; operating income covers interest 23.7 times,current assets are 0.71 times current liabilities,
+2025-11-30,SHW,43.2939513441607,46.848376499188,100.0,,debt is 72% of debt plus equity; current assets are 0.82 times current liabilities,
+2025-11-30,TT,83.88736878041766,78.57359951539465,100.0,a year of cash flow covers 64% of debt; profit is 18% of assets; profit covers interest 17.0 times,,
+2025-11-30,WMT,71.21653391910125,65.80371786354046,100.0,a year of cash flow covers 88% of debt; profit covers interest 11.7 times,current assets are 0.79 times current liabilities,
+2025-12-31,AAPL,69.69308494877984,65.92476954995446,80.0,a year of cash flow covers 113% of debt; operating income is 37% of assets,debt is 57% of debt plus equity; current assets are 0.89 times current liabilities,Interest cover: interest expense is not in the filing data
+2025-12-31,ABT,84.66753648109963,77.69648332727097,100.0,debt is 20% of debt plus equity; a year of cash flow covers 70% of debt; profit covers interest 17.0 times; current assets are 1.70 times current liabilities,,
+2025-12-31,ACN,90.98615624139744,91.68274700933526,100.0,debt is 14% of debt plus equity; a year of cash flow covers 235% of debt; profit is 16% of assets; profit covers interest 40.0 times,,
+2025-12-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2025-12-31,COP,81.19016804447264,,100.0,debt is 27% of debt plus equity; a year of cash flow covers 85% of debt; profit covers interest 16.7 times,,
+2025-12-31,COST,84.34042588975348,82.8250566593355,100.0,debt is 16% of debt plus equity; a year of cash flow covers 257% of debt; operating income covers interest 70.1 times,current assets are 1.04 times current liabilities,
+2025-12-31,CVX,78.4790536092772,82.13713842703918,100.0,debt is 18% of debt plus equity; a year of cash flow covers 77% of debt; profit covers interest 21.1 times,profit is 7% of assets,
+2025-12-31,ETN,64.82565652550684,,80.0,,,Interest cover: interest is published only after taking off interest income
+2025-12-31,HON,37.970837238134365,43.37256424067622,100.0,,debt is 68% of debt plus equity; a year of cash flow covers 20% of debt,
+2025-12-31,JNJ,81.11992865601148,75.35847592994088,100.0,a year of cash flow covers 53% of debt; profit is 17% of assets; profit covers interest 36.2 times,current assets are 1.07 times current liabilities,
+2025-12-31,KO,48.634849098088374,38.6399748625962,100.0,profit is 16% of assets,debt is 59% of debt plus equity; a year of cash flow covers 16% of debt,
+2025-12-31,LIN,58.185860875662264,62.09503169578828,80.0,a year of cash flow covers 39% of debt,current assets are 0.82 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2025-12-31,MDT,54.52471711986544,51.89378040701484,100.0,current assets are 2.42 times current liabilities,profit is 7% of assets,
+2025-12-31,MSFT,95.77677686324641,94.07323922937694,100.0,debt is 11% of debt plus equity; a year of cash flow covers 340% of debt; profit is 20% of assets; profit covers interest 52.0 times,,
+2025-12-31,NVDA,100.0,99.50727820074655,100.0,debt is 7% of debt plus equity; a year of cash flow covers 982% of debt; profit is 72% of assets; profit covers interest 471.7 times; current assets are 4.47 times current liabilities,,
+2025-12-31,PFE,39.06562946271257,28.282350751617095,100.0,,a year of cash flow covers 21% of debt; profit is 6% of assets; profit covers interest 4.4 times,
+2025-12-31,PG,76.72560357348144,75.32488048679826,100.0,a year of cash flow covers 53% of debt; operating income is 16% of assets; operating income covers interest 23.7 times,current assets are 0.71 times current liabilities,
+2025-12-31,SHW,43.2939513441607,46.848376499188,100.0,,debt is 72% of debt plus equity; current assets are 0.82 times current liabilities,
+2025-12-31,TT,83.88736878041766,78.57359951539465,100.0,a year of cash flow covers 64% of debt; profit is 18% of assets; profit covers interest 17.0 times,,
+2025-12-31,WMT,72.00005209384085,71.0671411923085,100.0,a year of cash flow covers 88% of debt; profit covers interest 12.2 times,current assets are 0.80 times current liabilities,
+2026-01-31,AAPL,73.3010612889214,69.0675006007843,80.0,a year of cash flow covers 150% of debt; operating income is 37% of assets,current assets are 0.97 times current liabilities,Interest cover: interest expense is not in the filing data
+2026-01-31,ABT,84.66753648109963,77.69648332727097,100.0,debt is 20% of debt plus equity; a year of cash flow covers 70% of debt; profit covers interest 17.0 times; current assets are 1.70 times current liabilities,,
+2026-01-31,ACN,90.98615624139744,91.68274700933526,100.0,debt is 14% of debt plus equity; a year of cash flow covers 235% of debt; profit is 16% of assets; profit covers interest 40.0 times,,
+2026-01-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2026-01-31,COP,81.19016804447264,,100.0,debt is 27% of debt plus equity; a year of cash flow covers 85% of debt; profit covers interest 16.7 times,,
+2026-01-31,COST,84.34042588975348,82.8250566593355,100.0,debt is 16% of debt plus equity; a year of cash flow covers 257% of debt; operating income covers interest 70.1 times,current assets are 1.04 times current liabilities,
+2026-01-31,CVX,78.4790536092772,82.13713842703918,100.0,debt is 18% of debt plus equity; a year of cash flow covers 77% of debt; profit covers interest 21.1 times,profit is 7% of assets,
+2026-01-31,ETN,64.82565652550684,,80.0,,,Interest cover: interest is published only after taking off interest income
+2026-01-31,HON,37.970837238134365,43.37256424067622,100.0,,debt is 68% of debt plus equity; a year of cash flow covers 20% of debt,
+2026-01-31,JNJ,81.11992865601148,75.35847592994088,100.0,a year of cash flow covers 53% of debt; profit is 17% of assets; profit covers interest 36.2 times,current assets are 1.07 times current liabilities,
+2026-01-31,KO,48.634849098088374,38.6399748625962,100.0,profit is 16% of assets,debt is 59% of debt plus equity; a year of cash flow covers 16% of debt,
+2026-01-31,LIN,58.185860875662264,62.09503169578828,80.0,a year of cash flow covers 39% of debt,current assets are 0.82 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2026-01-31,MDT,54.52471711986544,51.89378040701484,100.0,current assets are 2.42 times current liabilities,profit is 7% of assets,
+2026-01-31,MSFT,95.90682409650911,94.62396812396142,100.0,debt is 9% of debt plus equity; a year of cash flow covers 399% of debt; profit is 22% of assets; profit covers interest 56.4 times,,
+2026-01-31,NVDA,100.0,99.50727820074655,100.0,debt is 7% of debt plus equity; a year of cash flow covers 982% of debt; profit is 72% of assets; profit covers interest 471.7 times; current assets are 4.47 times current liabilities,,
+2026-01-31,PFE,39.06562946271257,28.282350751617095,100.0,,a year of cash flow covers 21% of debt; profit is 6% of assets; profit covers interest 4.4 times,
+2026-01-31,PG,76.34032813397585,77.1256035594,100.0,a year of cash flow covers 52% of debt; operating income is 16% of assets; operating income covers interest 23.8 times,current assets are 0.72 times current liabilities,
+2026-01-31,SHW,43.2939513441607,46.848376499188,100.0,,debt is 72% of debt plus equity; current assets are 0.82 times current liabilities,
+2026-01-31,TT,83.88736878041766,78.57359951539465,100.0,a year of cash flow covers 64% of debt; profit is 18% of assets; profit covers interest 17.0 times,,
+2026-01-31,WMT,72.00005209384085,71.0671411923085,100.0,a year of cash flow covers 88% of debt; profit covers interest 12.2 times,current assets are 0.80 times current liabilities,
+2026-02-28,AAPL,73.3010612889214,69.0675006007843,80.0,a year of cash flow covers 150% of debt; operating income is 37% of assets,current assets are 0.97 times current liabilities,Interest cover: interest expense is not in the filing data
+2026-02-28,ABT,84.04770235233737,80.46774369051423,100.0,debt is 20% of debt plus equity; a year of cash flow covers 74% of debt; profit covers interest 18.2 times,,
+2026-02-28,ACN,90.98615624139744,91.68274700933526,100.0,debt is 14% of debt plus equity; a year of cash flow covers 235% of debt; profit is 16% of assets; profit covers interest 40.0 times,,
+2026-02-28,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2026-02-28,COP,80.44521895620922,80.867364711733,100.0,debt is 27% of debt plus equity; a year of cash flow covers 84% of debt; profit covers interest 15.8 times,,
+2026-02-28,COST,84.34042588975348,82.8250566593355,100.0,debt is 16% of debt plus equity; a year of cash flow covers 257% of debt; operating income covers interest 70.1 times,current assets are 1.04 times current liabilities,
+2026-02-28,CVX,78.15583327558437,83.31576042818118,100.0,debt is 17% of debt plus equity; a year of cash flow covers 83% of debt; profit covers interest 17.2 times,profit is 6% of assets,
+2026-02-28,ETN,71.08032874169896,73.95976888128712,80.0,a year of cash flow covers 45% of debt,,Interest cover: interest is published only after taking off interest income
+2026-02-28,HON,31.589895401778687,40.741956134435995,100.0,,debt is 70% of debt plus equity; a year of cash flow covers 19% of debt; profit covers interest 5.1 times,
+2026-02-28,JNJ,80.70933097994656,75.2231236692787,100.0,a year of cash flow covers 51% of debt; profit is 17% of assets; profit covers interest 34.6 times,current assets are 1.03 times current liabilities,
+2026-02-28,KO,51.52246633567075,41.33738677334733,100.0,profit is 17% of assets,debt is 57% of debt plus equity; a year of cash flow covers 16% of debt,
+2026-02-28,LIN,57.13073758694031,63.71981842974342,80.0,,current assets are 0.88 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2026-02-28,MDT,55.24270708759724,54.39752186556452,100.0,current assets are 2.54 times current liabilities,profit is 7% of assets,
+2026-02-28,MSFT,95.90682409650911,94.62396812396142,100.0,debt is 9% of debt plus equity; a year of cash flow covers 399% of debt; profit is 22% of assets; profit covers interest 56.4 times,,
+2026-02-28,NVDA,100.0,100.0,100.0,debt is 5% of debt plus equity; a year of cash flow covers 1213% of debt; profit is 69% of assets; profit covers interest 547.1 times; current assets are 3.91 times current liabilities,,
+2026-02-28,PFE,33.87830717789834,35.15080535148535,100.0,,a year of cash flow covers 18% of debt; profit is 5% of assets; profit covers interest 3.8 times,
+2026-02-28,PG,76.34032813397585,77.1256035594,100.0,a year of cash flow covers 52% of debt; operating income is 16% of assets; operating income covers interest 23.8 times,current assets are 0.72 times current liabilities,
+2026-02-28,SHW,45.726747939366135,48.356493596156895,100.0,,debt is 70% of debt plus equity; current assets are 0.87 times current liabilities,
+2026-02-28,TT,84.3361381480889,81.0994615150948,100.0,a year of cash flow covers 69% of debt; profit is 18% of assets; profit covers interest 17.2 times,,
+2026-02-28,WMT,72.00005209384085,71.0671411923085,100.0,a year of cash flow covers 88% of debt; profit covers interest 12.2 times,current assets are 0.80 times current liabilities,
+2026-03-31,AAPL,73.3010612889214,69.0675006007843,80.0,a year of cash flow covers 150% of debt; operating income is 37% of assets,current assets are 0.97 times current liabilities,Interest cover: interest expense is not in the filing data
+2026-03-31,ABT,84.04770235233737,80.46774369051423,100.0,debt is 20% of debt plus equity; a year of cash flow covers 74% of debt; profit covers interest 18.2 times,,
+2026-03-31,ACN,90.2155197191644,92.17906511090119,100.0,debt is 14% of debt plus equity; a year of cash flow covers 254% of debt; profit is 16% of assets; profit covers interest 40.8 times,,
+2026-03-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2026-03-31,COP,80.44521895620922,80.867364711733,100.0,debt is 27% of debt plus equity; a year of cash flow covers 84% of debt; profit covers interest 15.8 times,,
+2026-03-31,COST,84.93697224398497,83.55222110601606,100.0,debt is 15% of debt plus equity; a year of cash flow covers 261% of debt; operating income covers interest 73.4 times,current assets are 1.06 times current liabilities,
+2026-03-31,CVX,78.15583327558437,83.31576042818118,100.0,debt is 17% of debt plus equity; a year of cash flow covers 83% of debt; profit covers interest 17.2 times,profit is 6% of assets,
+2026-03-31,ETN,71.08032874169896,73.95976888128712,80.0,a year of cash flow covers 45% of debt,,Interest cover: interest is published only after taking off interest income
+2026-03-31,HON,31.589895401778687,40.741956134435995,100.0,,debt is 70% of debt plus equity; a year of cash flow covers 19% of debt; profit covers interest 5.1 times,
+2026-03-31,JNJ,80.70933097994656,75.2231236692787,100.0,a year of cash flow covers 51% of debt; profit is 17% of assets; profit covers interest 34.6 times,current assets are 1.03 times current liabilities,
+2026-03-31,KO,51.52246633567075,41.33738677334733,100.0,profit is 17% of assets,debt is 57% of debt plus equity; a year of cash flow covers 16% of debt,
+2026-03-31,LIN,57.13073758694031,63.71981842974342,80.0,,current assets are 0.88 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2026-03-31,MDT,55.24270708759724,54.39752186556452,100.0,current assets are 2.54 times current liabilities,profit is 7% of assets,
+2026-03-31,MSFT,95.90682409650911,94.62396812396142,100.0,debt is 9% of debt plus equity; a year of cash flow covers 399% of debt; profit is 22% of assets; profit covers interest 56.4 times,,
+2026-03-31,NVDA,100.0,100.0,100.0,debt is 5% of debt plus equity; a year of cash flow covers 1213% of debt; profit is 69% of assets; profit covers interest 547.1 times; current assets are 3.91 times current liabilities,,
+2026-03-31,PFE,33.87830717789834,35.15080535148535,100.0,,a year of cash flow covers 18% of debt; profit is 5% of assets; profit covers interest 3.8 times,
+2026-03-31,PG,76.34032813397585,77.1256035594,100.0,a year of cash flow covers 52% of debt; operating income is 16% of assets; operating income covers interest 23.8 times,current assets are 0.72 times current liabilities,
+2026-03-31,SHW,45.726747939366135,48.356493596156895,100.0,,debt is 70% of debt plus equity; current assets are 0.87 times current liabilities,
+2026-03-31,TT,84.3361381480889,81.0994615150948,100.0,a year of cash flow covers 69% of debt; profit is 18% of assets; profit covers interest 17.2 times,,
+2026-03-31,WMT,71.77858629376199,70.8860039121674,100.0,a year of cash flow covers 93% of debt; profit covers interest 11.9 times,current assets are 0.79 times current liabilities,
+2026-04-30,AAPL,73.3010612889214,69.0675006007843,80.0,a year of cash flow covers 150% of debt; operating income is 37% of assets,current assets are 0.97 times current liabilities,Interest cover: interest expense is not in the filing data
+2026-04-30,ABT,60.99333110760317,83.36040353351282,100.0,profit covers interest 16.2 times,profit is 8% of assets,
+2026-04-30,ACN,90.2155197191644,92.17906511090119,100.0,debt is 14% of debt plus equity; a year of cash flow covers 254% of debt; profit is 16% of assets; profit covers interest 40.8 times,,
+2026-04-30,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2026-04-30,COP,78.92037727045005,81.31504946378038,100.0,debt is 27% of debt plus equity; a year of cash flow covers 77% of debt; profit covers interest 14.6 times,,
+2026-04-30,COST,84.93697224398497,83.55222110601606,100.0,debt is 15% of debt plus equity; a year of cash flow covers 261% of debt; operating income covers interest 73.4 times,current assets are 1.06 times current liabilities,
+2026-04-30,CVX,78.15583327558437,83.31576042818118,100.0,debt is 17% of debt plus equity; a year of cash flow covers 83% of debt; profit covers interest 17.2 times,profit is 6% of assets,
+2026-04-30,ETN,71.08032874169896,73.95976888128712,80.0,a year of cash flow covers 45% of debt,,Interest cover: interest is published only after taking off interest income
+2026-04-30,HON,,38.60800346462549,60.0,,debt is 71% of debt plus equity; a year of cash flow covers 14% of debt,Profitability: no reliable 12-month figure; Interest cover: no reliable 12-month figure
+2026-04-30,JNJ,70.91192798510907,77.02963147730195,100.0,a year of cash flow covers 42% of debt; profit covers interest 25.0 times,current assets are 1.03 times current liabilities,
+2026-04-30,KO,62.2057221975205,35.84368044639698,100.0,profit is 17% of assets,debt is 55% of debt plus equity,
+2026-04-30,LIN,57.13073758694031,63.71981842974342,80.0,,current assets are 0.88 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2026-04-30,MDT,55.24270708759724,54.39752186556452,100.0,current assets are 2.54 times current liabilities,profit is 7% of assets,
+2026-04-30,MSFT,95.21965544912838,95.18362467085119,100.0,debt is 9% of debt plus equity; a year of cash flow covers 423% of debt; profit is 23% of assets; profit covers interest 55.7 times,,
+2026-04-30,NVDA,100.0,100.0,100.0,debt is 5% of debt plus equity; a year of cash flow covers 1213% of debt; profit is 69% of assets; profit covers interest 547.1 times; current assets are 3.91 times current liabilities,,
+2026-04-30,PFE,33.87830717789834,35.15080535148535,100.0,,a year of cash flow covers 18% of debt; profit is 5% of assets; profit covers interest 3.8 times,
+2026-04-30,PG,76.40457757934351,77.1754506077304,100.0,a year of cash flow covers 52% of debt; operating income is 16% of assets; operating income covers interest 23.6 times,current assets are 0.73 times current liabilities,
+2026-04-30,SHW,44.027306872780606,45.6360889929884,100.0,,debt is 73% of debt plus equity; current assets are 0.86 times current liabilities,
+2026-04-30,TT,82.32433203635576,81.93651106056728,100.0,a year of cash flow covers 75% of debt; operating income is 17% of assets; operating income covers interest 17.5 times,current assets are 1.10 times current liabilities,
+2026-04-30,WMT,71.77858629376199,70.8860039121674,100.0,a year of cash flow covers 93% of debt; profit covers interest 11.9 times,current assets are 0.79 times current liabilities,
+2026-05-31,AAPL,76.93849101546621,68.06982800852555,80.0,a year of cash flow covers 166% of debt; operating income is 40% of assets,current assets are 1.07 times current liabilities,Interest cover: interest expense is not in the filing data
+2026-05-31,ABT,60.99333110760317,83.36040353351282,100.0,profit covers interest 16.2 times,profit is 8% of assets,
+2026-05-31,ACN,90.2155197191644,92.17906511090119,100.0,debt is 14% of debt plus equity; a year of cash flow covers 254% of debt; profit is 16% of assets; profit covers interest 40.8 times,,
+2026-05-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2026-05-31,COP,78.92037727045005,81.31504946378038,100.0,debt is 27% of debt plus equity; a year of cash flow covers 77% of debt; profit covers interest 14.6 times,,
+2026-05-31,COST,84.93697224398497,83.55222110601606,100.0,debt is 15% of debt plus equity; a year of cash flow covers 261% of debt; operating income covers interest 73.4 times,current assets are 1.06 times current liabilities,
+2026-05-31,CVX,75.68822110192366,81.62810729983661,100.0,debt is 19% of debt plus equity; a year of cash flow covers 69% of debt; profit covers interest 14.4 times,profit is 6% of assets; current assets are 1.09 times current liabilities,
+2026-05-31,ETN,42.277360621514774,66.95804915696992,80.0,,a year of cash flow covers 22% of debt,Interest cover: interest is published only after taking off interest income
+2026-05-31,HON,,38.60800346462549,60.0,,debt is 71% of debt plus equity; a year of cash flow covers 14% of debt,Profitability: no reliable 12-month figure; Interest cover: no reliable 12-month figure
+2026-05-31,JNJ,70.91192798510907,77.02963147730195,100.0,a year of cash flow covers 42% of debt; profit covers interest 25.0 times,current assets are 1.03 times current liabilities,
+2026-05-31,KO,62.2057221975205,35.84368044639698,100.0,profit is 17% of assets,debt is 55% of debt plus equity,
+2026-05-31,LIN,58.4243678950052,60.523300048770196,80.0,a year of cash flow covers 40% of debt,current assets are 0.83 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2026-05-31,MDT,55.24270708759724,54.39752186556452,100.0,current assets are 2.54 times current liabilities,profit is 7% of assets,
+2026-05-31,MSFT,95.21965544912838,95.18362467085119,100.0,debt is 9% of debt plus equity; a year of cash flow covers 423% of debt; profit is 23% of assets; profit covers interest 55.7 times,,
+2026-05-31,NVDA,100.0,,100.0,debt is 4% of debt plus equity; a year of cash flow covers 1483% of debt; profit is 73% of assets; profit covers interest 636.7 times; current assets are 3.44 times current liabilities,,
+2026-05-31,PFE,35.54277590320719,37.381358990541464,100.0,,a year of cash flow covers 19% of debt; profit is 5% of assets; profit covers interest 3.9 times,
+2026-05-31,PG,76.40457757934351,77.1754506077304,100.0,a year of cash flow covers 52% of debt; operating income is 16% of assets; operating income covers interest 23.6 times,current assets are 0.73 times current liabilities,
+2026-05-31,SHW,44.027306872780606,45.6360889929884,100.0,,debt is 73% of debt plus equity; current assets are 0.86 times current liabilities,
+2026-05-31,TT,82.32433203635576,81.93651106056728,100.0,a year of cash flow covers 75% of debt; operating income is 17% of assets; operating income covers interest 17.5 times,current assets are 1.10 times current liabilities,
+2026-05-31,WMT,70.66301531146452,68.0949741734642,100.0,a year of cash flow covers 79% of debt; profit covers interest 12.1 times,current assets are 0.77 times current liabilities,
+2026-06-30,AAPL,76.93849101546621,68.06982800852555,80.0,a year of cash flow covers 166% of debt; operating income is 40% of assets,current assets are 1.07 times current liabilities,Interest cover: interest expense is not in the filing data
+2026-06-30,ABT,60.99333110760317,83.36040353351282,100.0,profit covers interest 16.2 times,profit is 8% of assets,
+2026-06-30,ACN,90.21634797093064,91.87118147568609,100.0,debt is 13% of debt plus equity; a year of cash flow covers 256% of debt; profit is 16% of assets; profit covers interest 41.1 times,,
+2026-06-30,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2026-06-30,COP,78.92037727045005,81.31504946378038,100.0,debt is 27% of debt plus equity; a year of cash flow covers 77% of debt; profit covers interest 14.6 times,,
+2026-06-30,COST,85.20657225533868,83.98970756699647,100.0,debt is 14% of debt plus equity; a year of cash flow covers 265% of debt; operating income covers interest 76.9 times,current assets are 1.07 times current liabilities,
+2026-06-30,CVX,75.68822110192366,81.62810729983661,100.0,debt is 19% of debt plus equity; a year of cash flow covers 69% of debt; profit covers interest 14.4 times,profit is 6% of assets; current assets are 1.09 times current liabilities,
+2026-06-30,ETN,42.277360621514774,66.95804915696992,80.0,,a year of cash flow covers 22% of debt,Interest cover: interest is published only after taking off interest income
+2026-06-30,HON,,38.60800346462549,60.0,,debt is 71% of debt plus equity; a year of cash flow covers 14% of debt,Profitability: no reliable 12-month figure; Interest cover: no reliable 12-month figure
+2026-06-30,JNJ,70.91192798510907,77.02963147730195,100.0,a year of cash flow covers 42% of debt; profit covers interest 25.0 times,current assets are 1.03 times current liabilities,
+2026-06-30,KO,62.2057221975205,35.84368044639698,100.0,profit is 17% of assets,debt is 55% of debt plus equity,
+2026-06-30,LIN,58.4243678950052,60.523300048770196,80.0,a year of cash flow covers 40% of debt,current assets are 0.83 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2026-06-30,MDT,57.18453528267751,53.20773332607087,100.0,current assets are 2.13 times current liabilities,profit is 7% of assets,
+2026-06-30,MSFT,95.21965544912838,95.18362467085119,100.0,debt is 9% of debt plus equity; a year of cash flow covers 423% of debt; profit is 23% of assets; profit covers interest 55.7 times,,
+2026-06-30,NVDA,100.0,,100.0,debt is 4% of debt plus equity; a year of cash flow covers 1483% of debt; profit is 73% of assets; profit covers interest 636.7 times; current assets are 3.44 times current liabilities,,
+2026-06-30,PFE,35.54277590320719,37.381358990541464,100.0,,a year of cash flow covers 19% of debt; profit is 5% of assets; profit covers interest 3.9 times,
+2026-06-30,PG,76.40457757934351,77.1754506077304,100.0,a year of cash flow covers 52% of debt; operating income is 16% of assets; operating income covers interest 23.6 times,current assets are 0.73 times current liabilities,
+2026-06-30,SHW,44.027306872780606,45.6360889929884,100.0,,debt is 73% of debt plus equity; current assets are 0.86 times current liabilities,
+2026-06-30,TT,82.32433203635576,81.93651106056728,100.0,a year of cash flow covers 75% of debt; operating income is 17% of assets; operating income covers interest 17.5 times,current assets are 1.10 times current liabilities,
+2026-06-30,WMT,70.66301531146452,68.0949741734642,100.0,a year of cash flow covers 79% of debt; profit covers interest 12.1 times,current assets are 0.77 times current liabilities,
+2026-07-31,AAPL,76.53327282918578,67.93040344991417,80.0,a year of cash flow covers 174% of debt; operating income is 40% of assets,current assets are 1.00 times current liabilities,Interest cover: interest expense is not in the filing data
+2026-07-31,ABT,56.294359427520284,84.94206592098077,100.0,,profit is 8% of assets,
+2026-07-31,ACN,90.21634797093064,91.87118147568609,100.0,debt is 13% of debt plus equity; a year of cash flow covers 256% of debt; profit is 16% of assets; profit covers interest 41.1 times,,
+2026-07-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2026-07-31,COP,78.92037727045005,81.31504946378038,100.0,debt is 27% of debt plus equity; a year of cash flow covers 77% of debt; profit covers interest 14.6 times,,
+2026-07-31,COST,85.20657225533868,83.98970756699647,100.0,debt is 14% of debt plus equity; a year of cash flow covers 265% of debt; operating income covers interest 76.9 times,current assets are 1.07 times current liabilities,
+2026-07-31,CVX,75.68822110192366,81.62810729983661,100.0,debt is 19% of debt plus equity; a year of cash flow covers 69% of debt; profit covers interest 14.4 times,profit is 6% of assets; current assets are 1.09 times current liabilities,
+2026-07-31,ETN,44.31281117850388,62.647749443319604,80.0,,,Interest cover: interest is published only after taking off interest income
+2026-07-31,HON,,35.04913163965708,60.0,,debt is 64% of debt plus equity; a year of cash flow covers 15% of debt,Profitability: no reliable 12-month figure; Interest cover: no reliable 12-month figure
+2026-07-31,JNJ,77.46352346210388,74.91752219005105,100.0,a year of cash flow covers 56% of debt; profit covers interest 25.9 times,current assets are 1.09 times current liabilities,
+2026-07-31,KO,66.14650623858381,39.904751535806334,100.0,profit is 17% of assets; profit covers interest 12.0 times,debt is 53% of debt plus equity,
+2026-07-31,LIN,56.7619152028981,58.002994446883505,80.0,,current assets are 0.88 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2026-07-31,MDT,57.18453528267751,53.20773332607087,100.0,current assets are 2.13 times current liabilities,profit is 7% of assets,
+2026-07-31,MSFT,94.86884841305098,95.2750716308584,100.0,debt is 8% of debt plus equity; a year of cash flow covers 454% of debt; profit is 22% of assets; profit covers interest 55.4 times,,
+2026-07-31,NVDA,100.0,,100.0,debt is 4% of debt plus equity; a year of cash flow covers 1483% of debt; profit is 73% of assets; profit covers interest 636.7 times; current assets are 3.44 times current liabilities,,
+2026-07-31,PFE,35.54277590320719,37.381358990541464,100.0,,a year of cash flow covers 19% of debt; profit is 5% of assets; profit covers interest 3.9 times,
+2026-07-31,PG,76.40457757934351,77.1754506077304,100.0,a year of cash flow covers 52% of debt; operating income is 16% of assets; operating income covers interest 23.6 times,current assets are 0.73 times current liabilities,
+2026-07-31,SHW,42.65644190110559,44.06793935673609,100.0,,debt is 76% of debt plus equity; current assets are 0.73 times current liabilities,
+2026-07-31,TT,81.47809911630335,82.49598621293255,100.0,a year of cash flow covers 84% of debt; profit is 17% of assets; profit covers interest 18.0 times,current assets are 1.07 times current liabilities,
+2026-07-31,WMT,70.66301531146452,68.0949741734642,100.0,a year of cash flow covers 79% of debt; profit covers interest 12.1 times,current assets are 0.77 times current liabilities,
+2026-08-31,AAPL,76.53327282918578,67.93040344991417,80.0,a year of cash flow covers 174% of debt; operating income is 40% of assets,current assets are 1.00 times current liabilities,Interest cover: interest expense is not in the filing data
+2026-08-31,ABT,56.294359427520284,84.94206592098077,100.0,,profit is 8% of assets,
+2026-08-31,ACN,90.21634797093064,91.87118147568609,100.0,debt is 13% of debt plus equity; a year of cash flow covers 256% of debt; profit is 16% of assets; profit covers interest 41.1 times,,
+2026-08-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2026-08-31,COP,83.53706662766758,81.09688323176846,100.0,debt is 26% of debt plus equity; a year of cash flow covers 94% of debt; profit covers interest 19.3 times,,
+2026-08-31,COST,85.20657225533868,83.98970756699647,100.0,debt is 14% of debt plus equity; a year of cash flow covers 265% of debt; operating income covers interest 76.9 times,current assets are 1.07 times current liabilities,
+2026-08-31,CVX,82.60850899315854,80.144310602046,100.0,debt is 16% of debt plus equity; a year of cash flow covers 122% of debt; profit covers interest 22.5 times,,
+2026-08-31,ETN,44.31281117850388,62.647749443319604,80.0,,,Interest cover: interest is published only after taking off interest income
+2026-08-31,HON,,35.04913163965708,60.0,,debt is 64% of debt plus equity; a year of cash flow covers 15% of debt,Profitability: no reliable 12-month figure; Interest cover: no reliable 12-month figure
+2026-08-31,JNJ,77.46352346210388,74.91752219005105,100.0,a year of cash flow covers 56% of debt; profit covers interest 25.9 times,current assets are 1.09 times current liabilities,
+2026-08-31,KO,66.14650623858381,39.904751535806334,100.0,profit is 17% of assets; profit covers interest 12.0 times,debt is 53% of debt plus equity,
+2026-08-31,LIN,56.7619152028981,58.002994446883505,80.0,,current assets are 0.88 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2026-08-31,MDT,57.18453528267751,53.20773332607087,100.0,current assets are 2.13 times current liabilities,profit is 7% of assets,
+2026-08-31,MSFT,94.86884841305098,95.2750716308584,100.0,debt is 8% of debt plus equity; a year of cash flow covers 454% of debt; profit is 22% of assets; profit covers interest 55.4 times,,
+2026-08-31,NVDA,99.02924119905252,,100.0,debt is 13% of debt plus equity; a year of cash flow covers 403% of debt; profit is 72% of assets; profit covers interest 496.1 times; current assets are 4.59 times current liabilities,,
+2026-08-31,PFE,33.17047740071084,41.00210119413906,100.0,,a year of cash flow covers 21% of debt; profit is 3% of assets; profit covers interest 2.6 times,
+2026-08-31,PG,77.76794013635168,77.56106092901327,100.0,a year of cash flow covers 57% of debt; profit is 17% of assets; profit covers interest 24.2 times,current assets are 0.68 times current liabilities,
+2026-08-31,SHW,42.65644190110559,44.06793935673609,100.0,,debt is 76% of debt plus equity; current assets are 0.73 times current liabilities,
+2026-08-31,TT,81.47809911630335,82.49598621293255,100.0,a year of cash flow covers 84% of debt; profit is 17% of assets; profit covers interest 18.0 times,current assets are 1.07 times current liabilities,
+2026-08-31,WMT,73.02848301578338,71.21653391910125,100.0,a year of cash flow covers 85% of debt; profit covers interest 14.0 times,current assets are 0.77 times current liabilities,
+2026-09-30,AAPL,76.53327282918578,67.93040344991417,80.0,a year of cash flow covers 174% of debt; operating income is 40% of assets,current assets are 1.00 times current liabilities,Interest cover: interest expense is not in the filing data
+2026-09-30,ABT,56.294359427520284,84.94206592098077,100.0,,profit is 8% of assets,
+2026-09-30,ACN,90.21634797093064,91.87118147568609,100.0,debt is 13% of debt plus equity; a year of cash flow covers 256% of debt; profit is 16% of assets; profit covers interest 41.1 times,,
+2026-09-30,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2026-09-30,COP,83.53706662766758,81.09688323176846,100.0,debt is 26% of debt plus equity; a year of cash flow covers 94% of debt; profit covers interest 19.3 times,,
+2026-09-30,COST,85.20657225533868,83.98970756699647,100.0,debt is 14% of debt plus equity; a year of cash flow covers 265% of debt; operating income covers interest 76.9 times,current assets are 1.07 times current liabilities,
+2026-09-30,CVX,82.60850899315854,80.144310602046,100.0,debt is 16% of debt plus equity; a year of cash flow covers 122% of debt; profit covers interest 22.5 times,,
+2026-09-30,ETN,44.31281117850388,62.647749443319604,80.0,,,Interest cover: interest is published only after taking off interest income
+2026-09-30,HON,,35.04913163965708,60.0,,debt is 64% of debt plus equity; a year of cash flow covers 15% of debt,Profitability: no reliable 12-month figure; Interest cover: no reliable 12-month figure
+2026-09-30,JNJ,77.46352346210388,74.91752219005105,100.0,a year of cash flow covers 56% of debt; profit covers interest 25.9 times,current assets are 1.09 times current liabilities,
+2026-09-30,KO,66.14650623858381,39.904751535806334,100.0,profit is 17% of assets; profit covers interest 12.0 times,debt is 53% of debt plus equity,
+2026-09-30,LIN,56.7619152028981,58.002994446883505,80.0,,current assets are 0.88 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2026-09-30,MDT,59.78712369179438,54.351567069414315,100.0,current assets are 2.07 times current liabilities,profit is 8% of assets,
+2026-09-30,MSFT,94.86884841305098,95.2750716308584,100.0,debt is 8% of debt plus equity; a year of cash flow covers 454% of debt; profit is 22% of assets; profit covers interest 55.4 times,,
+2026-09-30,NVDA,99.02924119905252,,100.0,debt is 13% of debt plus equity; a year of cash flow covers 403% of debt; profit is 72% of assets; profit covers interest 496.1 times; current assets are 4.59 times current liabilities,,
+2026-09-30,PFE,33.17047740071084,41.00210119413906,100.0,,a year of cash flow covers 21% of debt; profit is 3% of assets; profit covers interest 2.6 times,
+2026-09-30,PG,77.76794013635168,77.56106092901327,100.0,a year of cash flow covers 57% of debt; profit is 17% of assets; profit covers interest 24.2 times,current assets are 0.68 times current liabilities,
+2026-09-30,SHW,42.65644190110559,44.06793935673609,100.0,,debt is 76% of debt plus equity; current assets are 0.73 times current liabilities,
+2026-09-30,TT,81.47809911630335,82.49598621293255,100.0,a year of cash flow covers 84% of debt; profit is 17% of assets; profit covers interest 18.0 times,current assets are 1.07 times current liabilities,
+2026-09-30,WMT,73.02848301578338,71.21653391910125,100.0,a year of cash flow covers 85% of debt; profit covers interest 14.0 times,current assets are 0.77 times current liabilities,
+2026-10-31,AAPL,76.53327282918578,67.93040344991417,80.0,a year of cash flow covers 174% of debt; operating income is 40% of assets,current assets are 1.00 times current liabilities,Interest cover: interest expense is not in the filing data
+2026-10-31,ABT,56.294359427520284,84.94206592098077,100.0,,profit is 8% of assets,
+2026-10-31,ACN,87.18574208820493,90.84173002243664,100.0,debt is 24% of debt plus equity; a year of cash flow covers 122% of debt; profit is 16% of assets; profit covers interest 38.5 times,,
+2026-10-31,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2026-10-31,COP,83.53706662766758,81.09688323176846,100.0,debt is 26% of debt plus equity; a year of cash flow covers 94% of debt; profit covers interest 19.3 times,,
+2026-10-31,COST,85.98056703590133,85.45010423914181,100.0,debt is 15% of debt plus equity; a year of cash flow covers 257% of debt; profit covers interest 85.5 times,current assets are 1.06 times current liabilities,
+2026-10-31,CVX,82.60850899315854,80.144310602046,100.0,debt is 16% of debt plus equity; a year of cash flow covers 122% of debt; profit covers interest 22.5 times,,
+2026-10-31,ETN,44.31281117850388,62.647749443319604,80.0,,,Interest cover: interest is published only after taking off interest income
+2026-10-31,HON,,37.970837238134365,60.0,,a year of cash flow covers 12% of debt; current assets are 0.96 times current liabilities,Profitability: no reliable 12-month figure; Interest cover: no reliable 12-month figure
+2026-10-31,JNJ,73.8566962078792,81.11992865601148,100.0,a year of cash flow covers 59% of debt; profit covers interest 19.0 times,current assets are 1.02 times current liabilities,
+2026-10-31,KO,69.66931998934659,48.634849098088374,100.0,a year of cash flow covers 39% of debt; profit is 18% of assets; profit covers interest 12.7 times,,
+2026-10-31,LIN,58.7688214247858,58.185860875662264,80.0,a year of cash flow covers 40% of debt,current assets are 0.86 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2026-10-31,MDT,59.78712369179438,54.351567069414315,100.0,current assets are 2.07 times current liabilities,profit is 8% of assets,
+2026-10-31,MSFT,94.832289253878,95.77677686324641,100.0,debt is 7% of debt plus equity; a year of cash flow covers 552% of debt; profit is 23% of assets; profit covers interest 56.1 times,,
+2026-10-31,NVDA,99.02924119905252,,100.0,debt is 13% of debt plus equity; a year of cash flow covers 403% of debt; profit is 72% of assets; profit covers interest 496.1 times; current assets are 4.59 times current liabilities,,
+2026-10-31,PFE,33.17047740071084,41.00210119413906,100.0,,a year of cash flow covers 21% of debt; profit is 3% of assets; profit covers interest 2.6 times,
+2026-10-31,PG,75.20073613369918,76.72560357348144,100.0,a year of cash flow covers 51% of debt; operating income covers interest 22.0 times,current assets are 0.72 times current liabilities,
+2026-10-31,SHW,42.089932867257986,43.2939513441607,100.0,,debt is 75% of debt plus equity; current assets are 0.71 times current liabilities,
+2026-10-31,TT,83.78553192240538,83.88736878041766,100.0,a year of cash flow covers 99% of debt; profit is 17% of assets; profit covers interest 19.1 times,,
+2026-10-31,WMT,73.02848301578338,71.21653391910125,100.0,a year of cash flow covers 85% of debt; profit covers interest 14.0 times,current assets are 0.77 times current liabilities,
+2026-11-30,AAPL,77.717054894361,69.69308494877984,80.0,a year of cash flow covers 181% of debt; operating income is 39% of assets,current assets are 1.02 times current liabilities,Interest cover: interest expense is not in the filing data
+2026-11-30,ABT,50.906238983146594,84.66753648109963,100.0,,profit is 7% of assets,
+2026-11-30,ACN,87.18574208820493,90.84173002243664,100.0,debt is 24% of debt plus equity; a year of cash flow covers 122% of debt; profit is 16% of assets; profit covers interest 38.5 times,,
+2026-11-30,CAT,,,30.0,,,Leverage: total debt cannot be read from the filing data; Cash flow: total debt cannot be read from the filing data; Interest cover: interest expense is not in the filing data
+2026-11-30,COP,85.63737726553951,81.19016804447264,100.0,debt is 26% of debt plus equity; a year of cash flow covers 100% of debt; profit covers interest 25.6 times,,
+2026-11-30,COST,85.98056703590133,85.45010423914181,100.0,debt is 15% of debt plus equity; a year of cash flow covers 257% of debt; profit covers interest 85.5 times,current assets are 1.06 times current liabilities,
+2026-11-30,CVX,86.1038985745796,78.4790536092772,100.0,debt is 14% of debt plus equity; a year of cash flow covers 155% of debt; profit covers interest 29.5 times,,
+2026-11-30,ETN,45.431617433566615,64.82565652550684,80.0,,,Interest cover: interest is published only after taking off interest income
+2026-11-30,HON,,37.970837238134365,60.0,,a year of cash flow covers 12% of debt; current assets are 0.96 times current liabilities,Profitability: no reliable 12-month figure; Interest cover: no reliable 12-month figure
+2026-11-30,JNJ,73.8566962078792,81.11992865601148,100.0,a year of cash flow covers 59% of debt; profit covers interest 19.0 times,current assets are 1.02 times current liabilities,
+2026-11-30,KO,69.66931998934659,48.634849098088374,100.0,a year of cash flow covers 39% of debt; profit is 18% of assets; profit covers interest 12.7 times,,
+2026-11-30,LIN,58.7688214247858,58.185860875662264,80.0,a year of cash flow covers 40% of debt,current assets are 0.86 times current liabilities,Interest cover: quarterly interest is published only after taking off interest income
+2026-11-30,MDT,59.78712369179438,54.351567069414315,100.0,current assets are 2.07 times current liabilities,profit is 8% of assets,
+2026-11-30,MSFT,94.832289253878,95.77677686324641,100.0,debt is 7% of debt plus equity; a year of cash flow covers 552% of debt; profit is 23% of assets; profit covers interest 56.1 times,,
+2026-11-30,NVDA,99.02924119905252,,100.0,debt is 13% of debt plus equity; a year of cash flow covers 403% of debt; profit is 72% of assets; profit covers interest 496.1 times; current assets are 4.59 times current liabilities,,
+2026-11-30,PFE,35.40755177849717,39.06562946271257,100.0,,a year of cash flow covers 23% of debt; profit is 3% of assets; profit covers interest 2.6 times,
+2026-11-30,PG,75.20073613369918,76.72560357348144,100.0,a year of cash flow covers 51% of debt; operating income covers interest 22.0 times,current assets are 0.72 times current liabilities,
+2026-11-30,SHW,42.089932867257986,43.2939513441607,100.0,,debt is 75% of debt plus equity; current assets are 0.71 times current liabilities,
+2026-11-30,TT,83.78553192240538,83.88736878041766,100.0,a year of cash flow covers 99% of debt; profit is 17% of assets; profit covers interest 19.1 times,,
+2026-11-30,WMT,69.81358402626529,72.00005209384085,100.0,a year of cash flow covers 76% of debt; profit covers interest 12.9 times,current assets are 0.81 times current liabilities,

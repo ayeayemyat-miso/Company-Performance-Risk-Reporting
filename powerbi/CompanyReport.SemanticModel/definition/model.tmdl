@@ -1,0 +1,31 @@
+model Model
+	culture: en-IE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Month","Ratio name","Company","Results","Quarters","Ratios","Risk","Strength","Strength areas","Portfolio","Risk trend","Alerts","Checks","Comments","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Month
+ref table 'Ratio name'
+ref table Company
+ref table Results
+ref table Quarters
+ref table Ratios
+ref table Risk
+ref table Strength
+ref table 'Strength areas'
+ref table Portfolio
+ref table 'Risk trend'
+ref table Alerts
+ref table Checks
+ref table Comments
+
+ref cultureInfo en-IE
+

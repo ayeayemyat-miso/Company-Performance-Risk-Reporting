@@ -1,0 +1,69 @@
+table Strength
+	lineageTag: 9b4d68ce-c8cb-56b2-b418-e54bc702c60b
+
+	/// My own rules, 0 to 100. Not a credit rating. Empty when there is not enough data
+	measure 'Strength score' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Strength[score]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0
+		lineageTag: a3387eb1-09c6-57fd-878c-f141197ab2ec
+
+	/// Same rules, same quarter last year
+	measure 'Strength a year ago' = IF(HASONEVALUE(Company[Company]), CALCULATE(SUM(Strength[score_year_ago]), 'Month'[Month] = MAX('Month'[Month])))
+		formatString: 0
+		lineageTag: 7c78fe56-42b7-5e36-ad2c-d2383746ec72
+
+	column report_month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: d7198ff5-07a5-59a6-9a48-0c95ca486b59
+		summarizeBy: none
+		sourceColumn: report_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 02c6b824-63f9-5cce-a31c-05ff75b2f0f4
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column score
+		dataType: double
+		isHidden
+		lineageTag: 329eb787-de10-5bc7-9f81-b9dc9e1788a9
+		summarizeBy: none
+		sourceColumn: score
+
+	column score_year_ago
+		dataType: double
+		isHidden
+		lineageTag: 0da5653d-6b2f-59f2-b64b-fde0a407c4c0
+		summarizeBy: none
+		sourceColumn: score_year_ago
+
+	column 'Weak points'
+		dataType: string
+		lineageTag: 7417aa72-afae-575e-b762-bfd3e5caf754
+		summarizeBy: none
+		sourceColumn: Weak points
+
+	column 'No data for'
+		dataType: string
+		lineageTag: da376755-387a-598d-b37b-e2212e096978
+		summarizeBy: none
+		sourceColumn: No data for
+
+	partition Strength = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "strength.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"report_month", "ticker", "score", "score_year_ago", "weak_text", "missing_text"}),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"report_month", type date}, {"ticker", type text}, {"score", type number}, {"score_year_ago", type number}, {"weak_text", type text}, {"missing_text", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"weak_text", "Weak points"}, {"missing_text", "No data for"}})
+				in
+				    Renamed
+
