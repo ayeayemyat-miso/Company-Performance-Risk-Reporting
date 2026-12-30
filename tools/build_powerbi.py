@@ -306,6 +306,8 @@ class Page:
         objects = {"categoryAxis": props(showAxisTitle=lit(False), fontSize=lit(10)), "valueAxis": props(showAxisTitle=lit(False), labelDisplayUnits=lit(1)),
                    "legend": props(show=lit(bool(series) or len(values) > 1 if legend is None else legend), position=lit("Top"), showTitle=lit(False)),
                    "labels": props(show=lit(labels), fontSize=lit(9), labelDisplayUnits=lit(1))}
+        if kind == "lineChart":          # a line runs across an empty month or quarter, the markers show which points are real
+            objects["lineStyles"] = props(showMarker=lit(True), markerSize=lit(4))
         if points:
             objects["dataPoint"] = points
         self.add(kind, x, y, w, h, {"query": query, "objects": objects}, self.box(title, alt or title))
@@ -327,7 +329,7 @@ class Page:
 
 def pages(month):
     red_below_zero = [(3, 0, RED)]
-    overview = Page("overview", "Company performance and risk", "20 US-listed companies. Latest published quarter against the same quarter last year. Not investment advice.")
+    overview = Page("overview", "Company performance and risk", "20 US-listed companies. Latest published quarter against the same quarter last year. Returns include dividends. Not investment advice.")
     overview.slicer("Month.Report", "Report month", 1000, 12, 256, month)
     for i, (ref, title) in enumerate([("Results.Companies growing", "Higher revenue"), ("Results.Companies to review", "Companies to review"),
                                       ("Results.High alerts", "High alerts"), ("Portfolio.Portfolio return, month", "Portfolio return, month"),
@@ -342,11 +344,11 @@ def pages(month):
     overview.table("Review list", [("Company.Company", "Company", 124), ("Alerts.Severity", "Severity", 62), ("Alerts.Alert", "Why", 300)],
                    736, 184, 520, 528, sort=[("Alerts.Severity", "Ascending"), ("Company.Company", "Ascending")])
 
-    detail = Page("company", "Company detail", "What changed, why, and how it compares with the other companies in its sector.")
+    detail = Page("company", "Company detail", "What changed, why, and compared with the sector. An empty quarter could not be worked out reliably.")
     detail.slicer("Company.Company", "Company", 736, 12, 256, "Johnson & Johnson")
     detail.slicer("Month.Report", "Report month", 1000, 12, 256, month)
     for i, (ref, title) in enumerate([("Results.Revenue ($bn)", "Revenue, $bn"), ("Results.Revenue growth", "Revenue growth"), ("Results.Profit margin", "Profit margin"),
-                                      ("Results.Profit change ($m)", "Profit change, $m"), ("Risk.12-month return", "Share price, 12 months")]):
+                                      ("Results.Profit change ($m)", "Profit change, $m"), ("Risk.12-month return", "Share return, 12 months")]):
         detail.card(ref, title, 24 + i * 248, 96, 240, 88)
     detail.chart("columnChart", "Revenue by quarter, $bn", "Quarters.Quarter", [("Quarters.Quarter revenue ($bn)", "Revenue, $bn")], 24, 196, 612, 236)
     detail.chart("lineChart", "Profit margin by quarter", "Quarters.Quarter", [("Quarters.Quarter margin", "Profit margin")], 24, 444, 612, 260, colors=(ORANGE,))
@@ -356,7 +358,7 @@ def pages(month):
     detail.table("What happened in the latest report", [("Comments.What happened", "Written by fixed rules from the figures", 580)], 648, 494, 608, 112)
     detail.table("Why the company is on the review list", [("Alerts.Severity", "Severity", 80), ("Alerts.Alert", "Alert", 480)], 648, 614, 608, 90)
 
-    risk = Page("risk", "Market risk", "From daily share prices to the month end. VaR is a loss passed on about 1 trading day in 20.")
+    risk = Page("risk", "Market risk", "From daily share prices to the month end. VaR is a loss passed on about 1 trading day in 20. Returns include dividends.")
     risk.slicer("Month.Report", "Report month", 1000, 12, 256, month)
     risk.table("Risk by company", [("Company.Company", "Company", 130), ("Risk.Month return", "Month", 60), ("Risk.Volatility", "Volatility", 70), ("Risk.Beta", "Beta", 52),
                                    ("Risk.VaR 95% 1-day", "VaR 95%", 66), ("Risk.Average loss beyond VaR", "Average loss beyond VaR", 88), ("Risk.Below 12-month high", "Below 12m high", 76)],

@@ -113,7 +113,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share price, 12 months'"
+                  "Value": "'Share return, 12 months'"
                 }
               }
             },

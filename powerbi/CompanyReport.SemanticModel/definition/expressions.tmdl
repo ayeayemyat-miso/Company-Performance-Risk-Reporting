@@ -2,3 +2,5 @@
 expression DataFolder = "D:\0.1111 Visual Studio Code Projects\company-performance-risk-reporting\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 3f497340-cbbb-58e7-a1c8-07eb206e185f
 
+	annotation PBI_ResultType = Text
+

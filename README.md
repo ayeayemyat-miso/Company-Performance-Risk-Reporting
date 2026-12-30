@@ -80,8 +80,8 @@ The model, measures and pages are written as code in `tools/build_powerbi.py`. T
 - **Warnings** go to the approver: restated accounts, a longer quarter than last year, unusual net income, large price moves.
 - **What the checks cannot see.** Python, SQL and Excel start from the same clean quarters. They find formula mistakes, not a wrong item picked from a filing. For that there is a comparison with fourth quarters that some companies print, and with [published results of five companies](docs/figure_check.md).
 - **Formulas calculated more than once.** Ratios and scores are live Excel formulas and are compared with Python inside the workbook (200 of 200 agree after Excel calculates; the program itself cannot see this result). Growth, margin and the strength score are also calculated in SQL and must match Python for every quarter, or the run is blocked.
-- **Approval.** Each run is logged with the name given and the time. A run can be decided once, an old run cannot be approved while a newer one is open or approved, and a workbook or Power BI file that was changed after the run is refused. The name is typed in, not proved: anyone in the Telegram chat could press the button, so it must be a private chat.
-- **Tests:** 99 automated tests, including the full process with deliberately damaged data.
+- **Approval.** Each run is logged with the name given, the time and a note. The workbook itself has no field to sign. A run can be decided once, an old run cannot be approved while a newer one is open or approved, and a workbook or Power BI file that was changed after the run is refused. The name is typed in, not proved: anyone in the Telegram chat could press the button, so it must be a private chat.
+- **Tests:** 100 automated tests, including the full process with deliberately damaged data.
 
 The Docker service and the n8n workflow were tested together on one computer with n8n 3.7.6 and a stand-in for Telegram:
 
@@ -94,7 +94,7 @@ The Docker service and the n8n workflow were tested together on one computer wit
 | One price damaged on purpose | Blocked, the message names the company and date |
 | Two runs at once, or the service is down | A message says what went wrong |
 
-This test was done before the corrections of 26 December 2026. After them only the automated tests were repeated. It has not yet run on a server or with a real Telegram bot.
+This test was done before the corrections of 26 and 30 December 2026. After them only the automated tests were repeated. It has not yet run on a server or with a real Telegram bot.
 
 I also compared the latest figures of five companies with results published elsewhere. See [docs/figure_check.md](docs/figure_check.md).
 

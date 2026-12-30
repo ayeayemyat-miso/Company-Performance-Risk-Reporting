@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "From daily share prices to the month end. VaR is a loss passed on about 1 trading day in 20.",
+                    "value": "From daily share prices to the month end. VaR is a loss passed on about 1 trading day in 20. Returns include dividends.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "fontWeight": "normal",

@@ -76,6 +76,20 @@ def test_run_waits_for_a_person(client, run):
     assert (counts.c, counts.r, counts.q) == (20, 480, 480)
 
 
+def test_workbook_reads_like_a_finished_report(client, run):
+    """No columns to fill in (a changed file is refused), no comment cut off, and the change is the difference of the scores shown."""
+    book = openpyxl.load_workbook(io.BytesIO(client.get(f"/runs/{run['run_id']}/report", headers=KEY).content), data_only=True)
+    assert [c.value for c in book["Review list"][4]] == ["Company", "Severity", "Alert"]
+    assert (book["Reconciliation"]["A3"].value, book["Reconciliation"]["B3"].value) == ("Differences found:", 0)
+    for row in range(5, 25):
+        comment = book["Performance"].cell(row, 14).value
+        assert book["Performance"].row_dimensions[row].height >= 15 * len(comment) / 70, comment
+    for row in range(10, 30):
+        score, before, change = (book["Financial strength"].cell(row, i).value for i in (2, 3, 4))
+        if isinstance(score, float) and before is not None:
+            assert change == int(score + 0.5) - int(before + 0.5)
+
+
 def test_bridge_adds_up_for_every_quarter(run):
     from reporting import db
     gap = db.query("SELECT max(abs(growth_effect + margin_effect - profit_change)) AS gap FROM v_profit_bridge").gap[0]

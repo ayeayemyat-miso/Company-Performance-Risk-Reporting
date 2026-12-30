@@ -34,6 +34,11 @@ FIRST = 5   # first company row on every sheet
 COL = {heading: L(i) for i, (heading, _, _) in enumerate(INPUTS, start=4)}
 
 
+def _lines(text, letters):
+    """Lines a wrapped text needs when about `letters` letters fit on one line."""
+    return max(1, -(-len(text) // letters))
+
+
 def _title(ws, title, subtitle, widths):
     ws.sheet_view.showGridLines = False
     ws["A1"], ws["A2"] = title, subtitle
@@ -144,7 +149,7 @@ def _strength_sheet(wb, label, companies, strength):
         text = "; ".join(t for t in (k.weak_text, f"No data: {k.missing_text}" if k.missing_text else None) if t)
         points = [f'=IF({L(6 + j)}{row}="","",100*MIN(1,MAX(0,({L(6 + j)}{row}-{L(6 + j)}$6)/({L(6 + j)}$7-{L(6 + j)}$6))))' for j in range(n)]
         _write(ws, row, [r.name, f'=IF(E{row}<{STRENGTH["minimum_weight"]},"no score",SUMPRODUCT({p1}$5:{p2}$5,{p1}{row}:{p2}{row})/E{row})',
-                         k.score_year_ago, f'=IF(AND(ISNUMBER(B{row}),ISNUMBER(C{row})),ROUND(B{row}-C{row},0),"")',
+                         k.score_year_ago, f'=IF(AND(ISNUMBER(B{row}),ISNUMBER(C{row})),ROUND(B{row},0)-ROUND(C{row},0),"")',
                          f"=SUMPRODUCT({p1}$5:{p2}$5,--ISNUMBER({p1}{row}:{p2}{row}))"]
                + [measure[a["code"]] for a in AREAS] + points + [k.strong_text, text],
                [None, "0", "0", "+0;[Red]-0;0", "0"] + [PCT if a["unit"] == "pct" else "0.0" for a in AREAS] + ["0"] * n)
@@ -154,7 +159,7 @@ def _strength_sheet(wb, label, companies, strength):
         cells[r.ticker] = f"'Financial strength'!B{row}"
     note = head + len(companies) + 2
     ws.cell(note, 1, f"No score below {STRENGTH['minimum_weight']} of 100 weight with data. A missing area is left out of the average, never filled with a guess. "
-                     "Finance leases are not counted as debt when a company shows them separately.").font = Font(italic=True, color="5B6B75")
+                     "An empty year-ago score means too little data in that quarter. Finance leases are not counted as debt when a company shows them separately.").font = Font(italic=True, color="5B6B75")
     _page(ws, f"B{head + 1}")
     return cells
 
@@ -177,7 +182,7 @@ def build_workbook(path, month, run_id, companies, inputs, ratios, risk, portfol
     for line in headline(companies, portfolio, checks):
         ws.cell(row, 1, "•  " + line).alignment = Alignment(wrap_text=True, vertical="top")
         ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=6)
-        ws.row_dimensions[row].height = 18 if len(line) < 130 else 32
+        ws.row_dimensions[row].height = 2 + 15 * _lines(line, 125)
         row += 1
     row += 1
     _header(ws, row, ["Company", "Sector", "Revenue growth", "Profit margin", "Alerts", "Why it is on the review list"])
@@ -202,11 +207,12 @@ def build_workbook(path, month, run_id, companies, inputs, ratios, risk, portfol
                        f"({(g.var_breaches > 0.05 * g.var_days).sum()} with too many breaches, {(g.var_breaches < 0.05 * g.var_days).sum()} with too few)"
                        for c, g in sorted(((c, rejected[rejected.currency == c]) for c in portfolio.currency), reverse=True))
     row += 1
-    ws.cell(row, 1, f"Months in which the test did not accept the number. {months}. The 250-day periods overlap, so these are not separate tests. "
-                    "Weights are set back to equal every day, without costs.").alignment = Alignment(wrap_text=True, vertical="top")
+    text = (f"Months in which the test did not accept the number. {months}. The 250-day periods overlap, so these are not separate tests. "
+            "Weights are set back to equal every day, without costs. Returns include dividends.")
+    ws.cell(row, 1, text).alignment = Alignment(wrap_text=True, vertical="top")
     ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=6)
-    ws.row_dimensions[row].height = 32
-    ws.cell(row + 2, 1, f"Run {run_id}. This file is only final if the run is marked approved in the log.").font = Font(italic=True, color="5B6B75")
+    ws.row_dimensions[row].height = 2 + 15 * _lines(text, 125)
+    ws.cell(row + 2, 1, f"Run {run_id}. This file is only final if the run is marked approved. The decision, the name and a note are kept in the run log, not here.").font = Font(italic=True, color="5B6B75")
     _page(ws)
 
     # 2 Performance: this year against last year
@@ -222,13 +228,14 @@ def build_workbook(path, month, run_id, companies, inputs, ratios, risk, portfol
                     else ("Pre-tax income", "Pre-tax income last year"))
         rev, rev_old = f"Data!{COL['Revenue']}{n}", f"Data!{COL['Revenue last year']}{n}"
         ok = f'IF(OR(C{n}="",D{n}="",G{n}="",H{n}=""),"",'
+        comment = company_comment(r)
         _write(ws, n, [r.name, r.period_end, f'=IF({rev}="","",{rev})', f'=IF({rev_old}="","",{rev_old})',
                        f'=IF(OR(C{n}="",D{n}=""),"",C{n}/D{n}-1)', r.profit_line,
                        f'=IF(Data!{COL[now]}{n}="","",Data!{COL[now]}{n})', f'=IF(Data!{COL[old]}{n}="","",Data!{COL[old]}{n})',
                        f'=IF(OR(C{n}="",G{n}=""),"",G{n}/C{n})', f"={ok}(G{n}/C{n}-H{n}/D{n})*100)",
-                       f"={ok}G{n}-H{n})", f"={ok}(C{n}-D{n})*H{n}/D{n})", f"={ok}G{n}-H{n}*C{n}/D{n})", company_comment(r)],
+                       f"={ok}G{n}-H{n})", f"={ok}(C{n}-D{n})*H{n}/D{n})", f"={ok}G{n}-H{n}*C{n}/D{n})", comment],
                [None, "dd mmm yyyy", USD_M, USD_M, PCT, None, USD_M, USD_M, PCT, PTS, USD_M, USD_M, USD_M])
-        ws.row_dimensions[n].height = 32
+        ws.row_dimensions[n].height = 2 + 15 * max(2, _lines(comment, 66))
     _page(ws, "C5")
 
     # 3 Ratios
@@ -280,7 +287,7 @@ def build_workbook(path, month, run_id, companies, inputs, ratios, risk, portfol
 
     # 5 Risk
     ws = wb.create_sheet("Market risk")
-    _title(ws, f"Market risk: {label}", "From daily prices to the month end. VaR: a loss passed on about 1 trading day in 20, from the last 500 days.",
+    _title(ws, f"Market risk: {label}", "From daily prices to the month end. VaR: a loss passed on about 1 trading day in 20, from the last 500 days. Returns include dividends.",
            [24] + [13] * 10)
     _header(ws, 4, ["Company", "Return, month", "Return, 12m", "Volatility, 1 year", "Volatility against 3 years", "Beta to S&P 500",
                     "VaR 95% 1-day", "Change in VaR", "Average loss beyond VaR", "Largest fall in 12m", "Below 12m high now"])
@@ -297,24 +304,25 @@ def build_workbook(path, month, run_id, companies, inputs, ratios, risk, portfol
 
     # 6 Review list
     ws = wb.create_sheet("Review list")
-    _title(ws, f"Review list: {label}", "Rules are in config/alerts.yaml. An alert means look closer, not that something is wrong.",
-           [24, 11, 62, 44, 18])
-    _header(ws, 4, ["Company", "Severity", "Alert", "Reviewer comment", "Reviewed by"])
+    _title(ws, f"Review list: {label}", "Rules are in config/alerts.yaml. An alert means look closer, not that something is wrong. The approver's note is kept in the run log.",
+           [24, 11, 90])
+    _header(ws, 4, ["Company", "Severity", "Alert"])
     ordered = alerts.assign(name=alerts.ticker.map(name_of)).sort_values(["severity", "name", "code"])
     for i, r in enumerate(ordered.itertuples(), start=FIRST):
-        _write(ws, i, [r.name, r.severity, r.message, "", ""])
+        _write(ws, i, [r.name, r.severity, r.message])
         ws.cell(i, 2).fill = PatternFill("solid", fgColor=RED if r.severity == "high" else AMBER)
     _page(ws, "A5")
 
     # 7 Reconciliation: Excel against Python
     ws = wb.create_sheet("Reconciliation")
-    _title(ws, "Excel formulas against Python", "Two calculations from the same Data sheet inputs. This finds formula mistakes, not wrong inputs. A difference above 0.000001 is an error.", [24, 40, 16, 16, 16, 10])
+    _title(ws, "Excel formulas against Python", "Both use the same Data sheet inputs: this finds formula mistakes, not wrong inputs. An error is a difference above 0.000001.", [24, 40, 16, 16, 16, 10])
     pairs = [(t, k) for t in companies.ticker for k in order if (t, k) not in not_comparable]
     scores = strength[strength.score.notna()].set_index("ticker").score
     scored = [t for t in companies.ticker if t in scores.index]
     end = FIRST + len(pairs) + len(scored)
-    ws["D2"], ws["E2"] = "Differences found:", f'=COUNTIF(F{FIRST + 1}:F{end},"CHECK")'
-    ws["D2"].font = ws["E2"].font = Font(bold=True)
+    ws["A3"], ws["B3"] = "Differences found:", f'=COUNTIF(F{FIRST + 1}:F{end},"CHECK")'
+    ws["A3"].font = ws["B3"].font = Font(bold=True)
+    ws["B3"].alignment = Alignment(horizontal="left")
     _header(ws, FIRST, ["Company", "Ratio", "Excel", "Python", "Difference", "Result"])
     python = ratios.set_index(["ticker", "ratio"]).value
     for i, (t, k) in enumerate(pairs, start=FIRST + 1):
@@ -357,11 +365,14 @@ def build_workbook(path, month, run_id, companies, inputs, ratios, risk, portfol
         for i in range(4, 4 + len(INPUTS)):
             ws.cell(n, i).font = Font(color=INPUT)
     _page(ws, "B5")
+    ws.page_setup.fitToWidth = 2         # 26 columns on one page are too small to read
+    ws.print_title_cols = "A:A"
 
     # 10 Notes
     ws = wb.create_sheet("Notes")
     _title(ws, "Definitions and limits", "", [120])
-    notes = ["Financial Strength Score: my own rules, fixed before any published credit rating was looked up. It is not a credit rating.",
+    notes = ["Financial Strength Score: my own rules, not a credit rating. The weights and limits were set before any published credit rating was looked up. "
+             "The interest figures of Walmart, Linde and Eaton were corrected afterwards.",
              "Total debt = short-term and long-term borrowings on the balance sheet. Caterpillar's total is not in the filing data, so it has no score.",
              "12 months (12m) = last full year + this year to date - last year to date.",
              "Growth compares with last year's figure as printed in the same filing, so sold businesses do not distort it.",
@@ -373,6 +384,9 @@ def build_workbook(path, month, run_id, companies, inputs, ratios, risk, portfol
              "Linde and Eaton publish it only after taking off interest income, so they have no interest cover.",
              "Profit in the strength score = pre-tax income + interest expense (net interest for Linde and Eaton). If one is not in the data, operating income is used and named.",
              "Revenue is the total line. For ConocoPhillips and Chevron it includes other income and their share of joint ventures.",
+             "Profit margin uses operating income, or pre-tax income for the companies that do not report operating income. The Performance sheet names the profit line.",
+             "Returns include dividends. The distance below the 12-month high uses the same dividend-adjusted prices.",
+             "Beta uses one year of daily returns against SPY, a fund that follows the S&P 500. A value near or below zero means the share did not move with the market in that year.",
              "VaR and average loss beyond VaR use the last 500 daily returns. Past losses do not limit future losses.",
              "The portfolio holds equal weights, set back to equal every day, without costs. Buying once and holding gives a different return.",
              "The euro view converts the dollar portfolio at the ECB reference rate, without hedging or costs.",
@@ -384,5 +398,6 @@ def build_workbook(path, month, run_id, companies, inputs, ratios, risk, portfol
 
     for sheet in wb:
         sheet.sheet_properties.tabColor = TEAL if sheet.title in ("Summary", "Performance", "Ratios", "Sector position", "Market risk", "Review list") else "9AA9B2"
+    wb.properties.title, wb.properties.creator = f"Company Performance and Risk Report: {label}", "Company Performance and Risk Reporting"
     path.parent.mkdir(parents=True, exist_ok=True)
     return save_with_values(wb, path)
